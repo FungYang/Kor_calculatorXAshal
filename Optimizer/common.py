@@ -70,20 +70,22 @@ SELECT_IDS = [
 # ================================================================
 # SET
 # ================================================================
+DEFAULT_SET_NAMES = []
+def load_set_names_from_json():
+    if not JSON_FILE.exists():
+        return DEFAULT_SET_NAMES
+    
+    with JSON_FILE.open("r", encoding="utf-8") as f:
+        data = json.load(f)
+    
+    set_names = data.get("set_names")
+    if set_names:
+        return sorted(set_names)
+    
+    # Fallback...
+    return DEFAULT_SET_NAMES
 
-SET_NAMES = [
-    "Vita Fontana",
-    "Erebus Elegy",
-    "Tiger's Tale",
-    "Crest Drain",
-    "Grandiflora",
-    "Aries Aethra",
-    "Ballad of Hwarang",
-    "Veritas Persona",
-    "Aether Nobilitas",
-    "Tourbillon Assemble",
-]
-
+SET_NAMES = load_set_names_from_json()
 
 # ================================================================
 # FUNZIONI UTILITY
