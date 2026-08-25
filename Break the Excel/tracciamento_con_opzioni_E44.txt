@@ -1,0 +1,1191 @@
+=== TRACCIAMENTO GREZZO CON MENU A TENDINA DA <계산기>!E44 ===
+
+[FORMULA] <계산기>!E44 = =IF(E6="물리",E33,E34)*Q50*(1+V32)*(1+V39)*(1+V44)*(1+V50)*(1+Z24)*(1+AD28)*(1+AH25)*(1+AL26)*(1+AL36)*(1+AL40)*(1+AP45)*(1+AT32)*($AB$7)*('<투력상수계산>'!$O$4)*(VLOOKUP($E$5,'<투력상수계산>'!$B$8:$O$67,14,0))*$AL$46*'<투력상수계산>'!$AA$52
+  [FORMULA] <계산기>!E6 = =VLOOKUP('<계산기>'!E5,'<목록>'!R9:S69,2,0)
+    [FORMULA] <계산기>!E5 = ='<Main>'!C6
+      [RAW/INPUT] <Main>!C6 = Bloody Queen [MENU A TENDINA: '<목록>'!$D$9:$D$69]
+    [FORMULA] <목록>!R9 = =D9
+      [FORMULA] <목록>!D9 = =IF('<목록>'!$B$3,"나이트 엠퍼러","Knight Emperor")
+        [FORMULA] <목록>!B3 = ='<Main>'!$AB$67
+          [FORMULA] <Main>!AB67 = =IF($C$2="한국어",TRUE(),FALSE())
+            [RAW/INPUT] <Main>!C2 = English [MENU A TENDINA: "한국어,English"]
+    [RAW/INPUT] <계산기>!S69 = None
+  [FORMULA] <계산기>!E33 = =E19
+    [FORMULA] <계산기>!E19 = ='<계산기>'!$B$18
+      [FORMULA] <계산기>!B18 = ='<Main>'!$C$11
+        [RAW/INPUT] <Main>!C11 = 155757
+  [FORMULA] <계산기>!E34 = =E20
+    [FORMULA] <계산기>!E20 = ='<계산기>'!$B$19
+      [FORMULA] <계산기>!B19 = ='<Main>'!$C$11
+        -> <Main>!C11 [GIA VISITATO / LOOP]
+  [FORMULA] <계산기>!Q50 = =Q45*Q49+(1-Q45)
+    [FORMULA] <계산기>!Q45 = =(1-Q44)*(VLOOKUP('<Main>'!$C$6,'<직업별 특이사항>'!$C$5:$I$64,7,0))+Q44
+      [FORMULA] <계산기>!Q44 = =IF(Q42<=1-Q43,Q42+(Q43*Q27),(Q42+(100%-Q42)*Q27))
+        [FORMULA] <계산기>!Q42 = =IF(Q39*(1+Q40)+Q41>100%,100%,IF(Q39*(1+Q40)+Q41<0,0%,Q39*(1+Q40)+Q41))
+          [FORMULA] <계산기>!Q39 = =IF(Q38<=40%,Q38,IF(Q38<=75%,(Q38-40%)*0.8+40%,IF(Q38<=105%,(Q38-75%)*0.6+68%,IF(Q38<=140%,(Q38-105%)*0.4+86%,100%))))
+            [FORMULA] <계산기>!Q38 = =IF(Q20>=86%,(Q20-86%)*2.5+105%,IF(Q20>=68%,(Q20-68%)*(5/3)+75%,IF(Q20>=40%,(Q20-40%)*1.25+40%,Q20)))+Q22+Q23+Q30
+              [FORMULA] <계산기>!Q20 = ='<Main>'!$C$17
+                [RAW/INPUT] <Main>!C17 = 0.88
+              -> <계산기>!Q20 [GIA VISITATO / LOOP]
+              -> <계산기>!Q20 [GIA VISITATO / LOOP]
+              -> <계산기>!Q20 [GIA VISITATO / LOOP]
+              -> <계산기>!Q20 [GIA VISITATO / LOOP]
+              -> <계산기>!Q20 [GIA VISITATO / LOOP]
+              -> <계산기>!Q20 [GIA VISITATO / LOOP]
+              [FORMULA] <계산기>!Q22 = ='<교체 정보>'!$FO$21 + '<교체 정보>'!$GN$19
+                [FORMULA] <교체 정보>!FO21 = =VLOOKUP($FM$21,$FL$14:$FS$18,FO19,0)
+                  [RAW/INPUT] <교체 정보>!FM21 = <openpyxl.worksheet.formula.ArrayFormula object at 0x00000219BE4CB7D0>
+                  [FORMULA] <교체 정보>!FL14 = =IF($O$9,"엘 하우스(강화)","Furniture Blessing (Enhanced)")
+                    [FORMULA] <교체 정보>!O9 = ='<Main>'!$AB$67
+                      -> <Main>!AB67 [GIA VISITATO / LOOP]
+                  [RAW/INPUT] <교체 정보>!FS18 = 0
+                  [RAW/INPUT] <교체 정보>!FO19 = 4
+                [FORMULA] <교체 정보>!GN19 = =VLOOKUP($GL$19,$GK$14:$GS$16,GN17,0)
+                  [RAW/INPUT] <교체 정보>!GL19 = <openpyxl.worksheet.formula.ArrayFormula object at 0x00000219BFE68440>
+                  [FORMULA] <교체 정보>!GK14 = =IF($O$9,"펀치킹 적응력 버프","Powerful Punch Master (Adapt 20%)")
+                    -> <교체 정보>!O9 [GIA VISITATO / LOOP]
+                  [RAW/INPUT] <교체 정보>!GS16 = 1
+                  [RAW/INPUT] <교체 정보>!GN17 = 4
+              [FORMULA] <계산기>!Q23 = ='<교체 정보>'!$FY$21 + '<교체 정보>'!$HG$20
+                [FORMULA] <교체 정보>!FY21 = =VLOOKUP($FW$21,$FV$14:$GD$18,FY19,0)
+                  [RAW/INPUT] <교체 정보>!FW21 = <openpyxl.worksheet.formula.ArrayFormula object at 0x00000219BF8FC5F0>
+                  [FORMULA] <교체 정보>!FV14 = =IF($O$9,"천상의 디저트파티","Heavenly Dessert Party")
+                    -> <교체 정보>!O9 [GIA VISITATO / LOOP]
+                  [RAW/INPUT] <교체 정보>!GD18 = 1
+                  [RAW/INPUT] <교체 정보>!FY19 = 4
+                [FORMULA] <교체 정보>!HG20 = =VLOOKUP($HE$20,$HD$14:$HJ$17,HG18,0)
+                  [RAW/INPUT] <교체 정보>!HE20 = <openpyxl.worksheet.formula.ArrayFormula object at 0x00000219BE4DE030>
+                  [RAW/INPUT] <교체 정보>!HD14 = 피방벞
+                  [RAW/INPUT] <교체 정보>!HJ17 = 1
+                  [RAW/INPUT] <교체 정보>!HG18 = 4
+              [FORMULA] <계산기>!Q30 = =VLOOKUP($E$5,'<목록>'!$R$9:$V$69,5,0)
+                -> <계산기>!E5 [GIA VISITATO / LOOP]
+                -> <목록>!R9 [GIA VISITATO / LOOP]
+                [RAW/INPUT] <계산기>!V69 = None
+            -> <계산기>!Q38 [GIA VISITATO / LOOP]
+            -> <계산기>!Q38 [GIA VISITATO / LOOP]
+            -> <계산기>!Q38 [GIA VISITATO / LOOP]
+            -> <계산기>!Q38 [GIA VISITATO / LOOP]
+            -> <계산기>!Q38 [GIA VISITATO / LOOP]
+            -> <계산기>!Q38 [GIA VISITATO / LOOP]
+            -> <계산기>!Q38 [GIA VISITATO / LOOP]
+          [FORMULA] <계산기>!Q40 = =(1+Q24)*(1+Q25)*(1+Q31)-1
+            [FORMULA] <계산기>!Q24 = =('<Main>'!$L$27+2)%
+              [RAW/INPUT] <Main>!L27 = 11 [MENU A TENDINA: "0,1,2,3,4,5,6,7,8,9,10,11,12,13"]
+            [FORMULA] <계산기>!Q25 = =IF(OR(AND('<Main>'!$D$34='<목록>'!$O$106,'<Main>'!$G$34<>$S$4),AND('<Main>'!$D$35='<목록>'!$O$106,'<Main>'!$G$35<>$S$4)),8%,0)
+              [RAW/INPUT] <Main>!D34 = Yellow [MENU A TENDINA: '<목록>'!$O$103:$O$117]
+              [FORMULA] <목록>!O106 = =IF($B$3,"황색","Yellow")
+                -> <목록>!B3 [GIA VISITATO / LOOP]
+              [RAW/INPUT] <Main>!G34 = 5 Piece [MENU A TENDINA: '<계산기>'!$S$4:$S$8]
+              [FORMULA] <계산기>!S4 = =IF($G$6,"1세트 또는 미착용","1 Piece or Not Equipped")
+                [FORMULA] <계산기>!G6 = ='<Main>'!$AB$67
+                  -> <Main>!AB67 [GIA VISITATO / LOOP]
+              [RAW/INPUT] <Main>!D35 = Yellow [MENU A TENDINA: '<목록>'!$O$103:$O$117]
+              -> <목록>!O106 [GIA VISITATO / LOOP]
+              [RAW/INPUT] <Main>!G35 = 1 Piece or Not Equipped [MENU A TENDINA: '<계산기>'!$S$4:$S$8]
+              -> <계산기>!S4 [GIA VISITATO / LOOP]
+            [FORMULA] <계산기>!Q31 = =VLOOKUP($E$5,'<목록>'!$R$9:$W$69,6,0)
+              -> <계산기>!E5 [GIA VISITATO / LOOP]
+              -> <목록>!R9 [GIA VISITATO / LOOP]
+              [RAW/INPUT] <계산기>!W69 = None
+          [FORMULA] <계산기>!Q41 = =Q32-Q37
+            [FORMULA] <계산기>!Q32 = =VLOOKUP($E$5,'<목록>'!$R$9:$X$69,7,0)
+              -> <계산기>!E5 [GIA VISITATO / LOOP]
+              -> <목록>!R9 [GIA VISITATO / LOOP]
+              [RAW/INPUT] <계산기>!X69 = None
+            [FORMULA] <계산기>!Q37 = ='<Main>'!$L$35
+              [FORMULA] <Main>!L35 = =VLOOKUP(I34,'<목록>'!Q76:S96,3,0)
+                [RAW/INPUT] <Main>!I34 = Orchestra Hall
+(Doom Aporia) [MENU A TENDINA: '<목록>'!$Q$76:$Q$96]
+                [RAW/INPUT] <목록>!Q76 = Default
+(2026-01-16)
+                [RAW/INPUT] <Main>!S96 = None
+          -> <계산기>!Q39 [GIA VISITATO / LOOP]
+          -> <계산기>!Q40 [GIA VISITATO / LOOP]
+          -> <계산기>!Q41 [GIA VISITATO / LOOP]
+          -> <계산기>!Q39 [GIA VISITATO / LOOP]
+          -> <계산기>!Q40 [GIA VISITATO / LOOP]
+          -> <계산기>!Q41 [GIA VISITATO / LOOP]
+        [FORMULA] <계산기>!Q43 = =Q39*(1+Q40)*(1+Q26)-Q39*(1+Q40)
+          -> <계산기>!Q39 [GIA VISITATO / LOOP]
+          -> <계산기>!Q40 [GIA VISITATO / LOOP]
+          [FORMULA] <계산기>!Q26 = =I35
+            [RAW/INPUT] <계산기>!I35 = 0.652
+          -> <계산기>!Q39 [GIA VISITATO / LOOP]
+          -> <계산기>!Q40 [GIA VISITATO / LOOP]
+        -> <계산기>!Q42 [GIA VISITATO / LOOP]
+        -> <계산기>!Q43 [GIA VISITATO / LOOP]
+        [FORMULA] <계산기>!Q27 = =$I$33
+          [FORMULA] <계산기>!I33 = =IF(I19=TRUE(),I30/I29,0)
+            [FORMULA] <계산기>!I19 = =IF('<Main>'!$H$16=$I$16,TRUE(),FALSE())
+              [RAW/INPUT] <Main>!H16 = In Use [MENU A TENDINA: '<계산기>'!$I$15:$I$16]
+              [FORMULA] <계산기>!I16 = =IF($G$6,"사용","In Use")
+                -> <계산기>!G6 [GIA VISITATO / LOOP]
+            [FORMULA] <계산기>!I30 = =IF(I19=TRUE(),I22*(1+I26+I28),0)
+              -> <계산기>!I19 [GIA VISITATO / LOOP]
+              [RAW/INPUT] <계산기>!I22 = 24
+              [FORMULA] <계산기>!I26 = =1/2
+              [FORMULA] <계산기>!I28 = =IF('<Main>'!$F$18=$H$13,'<Main>'!$H$18,0)+IF('<Main>'!$F$19=$H$13,'<Main>'!$H$19,0)
+                [RAW/INPUT] <Main>!F18 = Encourage Cooldown Decrease [MENU A TENDINA: '<계산기>'!$H$12:$H$14]
+                [FORMULA] <계산기>!H13 = =IF($G$6,"격려 지속시간 증가","Encourage Duration Increase")
+                  -> <계산기>!G6 [GIA VISITATO / LOOP]
+                [RAW/INPUT] <Main>!H18 = 0.15
+                [RAW/INPUT] <Main>!F19 = Encourage Cooldown Decrease [MENU A TENDINA: '<계산기>'!$H$12:$H$14]
+                -> <계산기>!H13 [GIA VISITATO / LOOP]
+                [RAW/INPUT] <Main>!H19 = 0.15
+            [FORMULA] <계산기>!I29 = =IF(I19=TRUE(),I21*(1-(I25+I27)),0)
+              -> <계산기>!I19 [GIA VISITATO / LOOP]
+              [RAW/INPUT] <계산기>!I21 = 180
+              [FORMULA] <계산기>!I25 = =1/3
+              [FORMULA] <계산기>!I27 = =IF('<Main>'!$F$18=$H$14,'<Main>'!$H$18,0)+IF('<Main>'!$F$19=$H$14,'<Main>'!$H$19,0)
+                -> <Main>!F18 [GIA VISITATO / LOOP]
+                [FORMULA] <계산기>!H14 = =IF($G$6,"격려 재사용 시간 감소","Encourage Cooldown Decrease")
+                  -> <계산기>!G6 [GIA VISITATO / LOOP]
+                -> <Main>!H18 [GIA VISITATO / LOOP]
+                -> <Main>!F19 [GIA VISITATO / LOOP]
+                -> <계산기>!H14 [GIA VISITATO / LOOP]
+                -> <Main>!H19 [GIA VISITATO / LOOP]
+        -> <계산기>!Q42 [GIA VISITATO / LOOP]
+        -> <계산기>!Q42 [GIA VISITATO / LOOP]
+        -> <계산기>!Q27 [GIA VISITATO / LOOP]
+      -> <Main>!C6 [GIA VISITATO / LOOP]
+      [FORMULA] <직업별 특이사항>!C5 = ='<목록>'!D9
+        -> <목록>!D9 [GIA VISITATO / LOOP]
+      [RAW/INPUT] <계산기>!I64 = None
+      -> <계산기>!Q44 [GIA VISITATO / LOOP]
+    [FORMULA] <계산기>!Q49 = =Q47*(1+Q48)
+      [FORMULA] <계산기>!Q47 = =Q21+Q34+Q46+(Q33-150%)
+        [FORMULA] <계산기>!Q21 = ='<Main>'!$C$18
+          [RAW/INPUT] <Main>!C18 = 2.183
+        [FORMULA] <계산기>!Q34 = =VLOOKUP($E$5,'<목록>'!$R$9:$Z$69,8,0)
+          -> <계산기>!E5 [GIA VISITATO / LOOP]
+          -> <목록>!R9 [GIA VISITATO / LOOP]
+          [RAW/INPUT] <계산기>!Z69 = None
+        [FORMULA] <계산기>!Q46 = =Q33*((1+Q28)*(1+Q29)*(1+Q36)) -Q33
+          [FORMULA] <계산기>!Q33 = =VLOOKUP('<계산기>'!$E$5,'<목록>'!$R$9:$AI$69,18,0)
+            -> <계산기>!E5 [GIA VISITATO / LOOP]
+            -> <목록>!R9 [GIA VISITATO / LOOP]
+            [RAW/INPUT] <계산기>!AI69 = None
+          [FORMULA] <계산기>!Q28 = =$M$37
+            [FORMULA] <계산기>!M37 = =(IF('<Main>'!$D$21='<목록>'!$H$80,M31,0) + IF('<Main>'!$D$22='<목록>'!$H$80,M32,0) +IF('<Main>'!$D$23='<목록>'!$H$80,M33,0))/IF((COUNTIF('<Main>'!$D$21:$G$23,'<목록>'!H80))=0,1,COUNTIF('<Main>'!$D$21:$G$23,'<목록>'!H80))
+              [RAW/INPUT] <Main>!D21 = Magical Attack Power Increase (%) [MENU A TENDINA: '<목록>'!$H$76:$H$81]
+              [FORMULA] <목록>!H80 = =IF($B$3,"크리티컬 데미지 증가 (%)","Critical Damage (%)")
+                -> <목록>!B3 [GIA VISITATO / LOOP]
+              [FORMULA] <계산기>!M31 = =M19*M22*M25*M28
+                [RAW/INPUT] <계산기>!M19 = 0.85
+                [RAW/INPUT] <계산기>!M22 = 1
+                [FORMULA] <계산기>!M25 = =VLOOKUP('<Main>'!$D$21,'<목록>'!$H$76:$J$81,2,0)
+                  -> <Main>!D21 [GIA VISITATO / LOOP]
+                  [FORMULA] <목록>!H76 = =IF($B$3,"해당사항 없음","N/A")
+                    -> <목록>!B3 [GIA VISITATO / LOOP]
+                  [RAW/INPUT] <계산기>!J81 = None
+                [FORMULA] <계산기>!M28 = =IF('<Main>'!$H$21='<목록>'!$J$76,0,(IF('<Main>'!$H$21='<목록>'!$J$85,'<Main>'!$L$31*0.5%,'<Main>'!$H$21)))
+                  [RAW/INPUT] <Main>!H21 = 0.05 [MENU A TENDINA: '<목록>'!$J$76:$J$85]
+                  [FORMULA] <목록>!J76 = =IF($B$3,"해당사항 없음","N/A")
+                    -> <목록>!B3 [GIA VISITATO / LOOP]
+                  -> <Main>!H21 [GIA VISITATO / LOOP]
+                  [FORMULA] <목록>!J85 = =IF($B$3,"[0.5*강화수치]%","[0.5*Enhancement Lv.]%")
+                    -> <목록>!B3 [GIA VISITATO / LOOP]
+                  [RAW/INPUT] <Main>!L31 = 0 [MENU A TENDINA: "0,1,2,3,4,5,6,7,8,9,10,11,12,13"]
+                  -> <Main>!H21 [GIA VISITATO / LOOP]
+              [RAW/INPUT] <Main>!D22 = All Skill Dmg Increase (%) [MENU A TENDINA: '<목록>'!$H$76:$H$81]
+              -> <목록>!H80 [GIA VISITATO / LOOP]
+              [FORMULA] <계산기>!M32 = =M20*M23*M26*M29
+                [RAW/INPUT] <계산기>!M20 = 0.85
+                [RAW/INPUT] <계산기>!M23 = 1
+                [FORMULA] <계산기>!M26 = =VLOOKUP('<Main>'!$D$22,'<목록>'!$H$76:$J$81,2,0)
+                  -> <Main>!D22 [GIA VISITATO / LOOP]
+                  -> <목록>!H76 [GIA VISITATO / LOOP]
+                  -> <계산기>!J81 [GIA VISITATO / LOOP]
+                [FORMULA] <계산기>!M29 = =IF('<Main>'!$H$22='<목록>'!$J$76,0,(IF('<Main>'!$H$22='<목록>'!$J$85,'<Main>'!$L$31*0.5%,'<Main>'!$H$22)))
+                  [RAW/INPUT] <Main>!H22 = 0.05 [MENU A TENDINA: '<목록>'!$J$76:$J$85]
+                  -> <목록>!J76 [GIA VISITATO / LOOP]
+                  -> <Main>!H22 [GIA VISITATO / LOOP]
+                  -> <목록>!J85 [GIA VISITATO / LOOP]
+                  -> <Main>!L31 [GIA VISITATO / LOOP]
+                  -> <Main>!H22 [GIA VISITATO / LOOP]
+              [RAW/INPUT] <Main>!D23 = Critical Damage (%) [MENU A TENDINA: '<목록>'!$H$76:$H$81]
+              -> <목록>!H80 [GIA VISITATO / LOOP]
+              [FORMULA] <계산기>!M33 = =(M21*M24*M27*M30)*(IF('<Main>'!$J$31=$N$53,0,1))
+                [RAW/INPUT] <계산기>!M21 = 0.85
+                [RAW/INPUT] <계산기>!M24 = 1
+                [FORMULA] <계산기>!M27 = =VLOOKUP('<Main>'!$D$23,'<목록>'!$H$76:$J$81,2,0)
+                  -> <Main>!D23 [GIA VISITATO / LOOP]
+                  -> <목록>!H76 [GIA VISITATO / LOOP]
+                  -> <계산기>!J81 [GIA VISITATO / LOOP]
+                [FORMULA] <계산기>!M30 = =IF('<Main>'!$H$23='<목록>'!$J$76,0,(IF('<Main>'!$H$23='<목록>'!$J$85,'<Main>'!$L$31*0.5%,'<Main>'!$H$23)))
+                  [RAW/INPUT] <Main>!H23 = 0.05 [MENU A TENDINA: '<목록>'!$J$76:$J$85]
+                  -> <목록>!J76 [GIA VISITATO / LOOP]
+                  -> <Main>!H23 [GIA VISITATO / LOOP]
+                  -> <목록>!J85 [GIA VISITATO / LOOP]
+                  -> <Main>!L31 [GIA VISITATO / LOOP]
+                  -> <Main>!H23 [GIA VISITATO / LOOP]
+                [RAW/INPUT] <Main>!J31 = Undead Dragon's Will - Mortal Weapon [MENU A TENDINA: '<계산기>'!$N$53:$N$56]
+                [FORMULA] <계산기>!N53 = =IF($G$6,"단죄무","Flames of Judgement - Demonic Weapon")
+                  -> <계산기>!G6 [GIA VISITATO / LOOP]
+              -> <Main>!D21 [GIA VISITATO / LOOP]
+              [RAW/INPUT] <계산기>!G23 = None
+              -> <목록>!H80 [GIA VISITATO / LOOP]
+              -> <Main>!D21 [GIA VISITATO / LOOP]
+              -> <계산기>!G23 [GIA VISITATO / LOOP]
+              -> <목록>!H80 [GIA VISITATO / LOOP]
+          [FORMULA] <계산기>!Q29 = ='<교체 정보>'!$FC$33 -1
+            [FORMULA] <교체 정보>!FC33 = =MAX(FA22,FH22,FA27)
+              [FORMULA] <교체 정보>!FA22 = =VLOOKUP(EX22,$EW$14:$FB$17,6,0)
+                [FORMULA] <교체 정보>!EX22 = =EX12
+                  [FORMULA] <교체 정보>!EX12 = ='<Main>'!$J$21
+                    [RAW/INPUT] <Main>!J21 = Activated 2 (Party Crit, Phys, Mag. Atk 10%) [MENU A TENDINA: '<교체 정보>'!$EW$14:$EW$17]
+                [FORMULA] <교체 정보>!EW14 = =IF($O$9,"미적용","N/A")
+                  -> <교체 정보>!O9 [GIA VISITATO / LOOP]
+                [RAW/INPUT] <교체 정보>!FB17 = 1.1
+              [FORMULA] <교체 정보>!FH22 = =IFERROR(VLOOKUP($FE$22,$FD$14:$FI$17,6,0),1)
+                [FORMULA] <교체 정보>!FE22 = =FE12
+                  [FORMULA] <교체 정보>!FE12 = ='<Main>'!J30
+                    [RAW/INPUT] <Main>!J30 = Exascale Compute (Red) [MENU A TENDINA: '<교체 정보>'!$BX$21:$BX$28]
+                [FORMULA] <교체 정보>!FD14 = ='<목록>'!H102
+                  [FORMULA] <목록>!H102 = =IF($B$3,"엑사스케일 - 연산","Exascale Compute (Red)")
+                    -> <목록>!B3 [GIA VISITATO / LOOP]
+                [RAW/INPUT] <교체 정보>!FI17 = 1
+              [FORMULA] <교체 정보>!FA27 = ='<Main>'!H11 +1
+                [RAW/INPUT] <Main>!H11 = 0.1
+          [FORMULA] <계산기>!Q36 = =(VLOOKUP($E$5,'<목록>'!$R$9:$AK$69,20,0)+1)*$R$57 -1
+            -> <계산기>!E5 [GIA VISITATO / LOOP]
+            -> <목록>!R9 [GIA VISITATO / LOOP]
+            [RAW/INPUT] <계산기>!AK69 = None
+            [FORMULA] <계산기>!R57 = =R54*R55*R56
+              [FORMULA] <계산기>!R54 = =IF(Q54,'<아이템 테이블>'!$BO$111,1)
+                [FORMULA] <계산기>!Q54 = =$AP$10
+                  [FORMULA] <계산기>!AP10 = ='<Main>'!G31=$AO$15
+                    [RAW/INPUT] <Main>!G31 = N/A [MENU A TENDINA: '<계산기>'!$AO$15:$AO$16]
+                    [FORMULA] <계산기>!AO15 = =IF($G$6,"착용","Equipped")
+                      -> <계산기>!G6 [GIA VISITATO / LOOP]
+                [RAW/INPUT] <아이템 테이블>!BO111 = 1.012
+              [FORMULA] <계산기>!R55 = =IF(Q55,'<아이템 테이블>'!$AG$189,1)
+                [FORMULA] <계산기>!Q55 = =$AP$62
+                  [FORMULA] <계산기>!AP62 = ='<Main>'!$G$28=AO62
+                    [RAW/INPUT] <Main>!G28 = Maestro Halo [MENU A TENDINA: '<계산기>'!$AO$59:$AO$63]
+                    [FORMULA] <계산기>!AO62 = =IF($G$6,"마에스트로 헤일로","Maestro Halo")
+                      -> <계산기>!G6 [GIA VISITATO / LOOP]
+                [RAW/INPUT] <아이템 테이블>!AG189 = 1.02
+              [FORMULA] <계산기>!R56 = =IF(Q56,'<교체 정보>'!$EM$17,1)
+                [FORMULA] <계산기>!Q56 = ='<교체 정보>'!$EL$17
+                  [FORMULA] <교체 정보>!EL17 = ='<아이템 테이블>'!$AY$210=EK17
+                    [FORMULA] <아이템 테이블>!AY210 = ='<Items Simulator>'!$R$57
+                      [FORMULA] <Items Simulator>!R57 = ='<Main>'!J32
+                        [RAW/INPUT] <Main>!J32 = Atma of the Stream [MENU A TENDINA: '<목록>'!$J$102:$J$108]
+                    [FORMULA] <교체 정보>!EK17 = ='<목록>'!J105
+                      [FORMULA] <목록>!J105 = =IF($B$3,"초목의 아트마","Atma of Forest")
+                        -> <목록>!B3 [GIA VISITATO / LOOP]
+                [FORMULA] <교체 정보>!EM17 = =VLOOKUP($EL$12,$EL$4:$ER$8,5,0) +1
+                  [FORMULA] <교체 정보>!EL12 = ='<아이템 테이블>'!$AX$210
+                    [FORMULA] <아이템 테이블>!AX210 = ='<Main>'!L32
+                      [RAW/INPUT] <Main>!L32 = Unique [MENU A TENDINA: '<목록>'!$K$103:$K$107]
+                  [FORMULA] <교체 정보>!EL4 = ='<목록>'!K103
+                    [FORMULA] <목록>!K103 = =IF($B$3,"유니크","Unique")
+                      -> <목록>!B3 [GIA VISITATO / LOOP]
+                  [RAW/INPUT] <교체 정보>!ER8 = 0
+          -> <계산기>!Q33 [GIA VISITATO / LOOP]
+        -> <계산기>!Q33 [GIA VISITATO / LOOP]
+      [FORMULA] <계산기>!Q48 = =Q35
+        [FORMULA] <계산기>!Q35 = =VLOOKUP($E$5,'<목록>'!$R$9:$Z$69,9,0)
+          -> <계산기>!E5 [GIA VISITATO / LOOP]
+          -> <목록>!R9 [GIA VISITATO / LOOP]
+          -> <계산기>!Z69 [GIA VISITATO / LOOP]
+    -> <계산기>!Q45 [GIA VISITATO / LOOP]
+  [FORMULA] <계산기>!V32 = =(IF($E$6="물리",$E$19,$E$20)+V31)/IF($E$6="물리",$E$19,$E$20)-1
+    -> <계산기>!E6 [GIA VISITATO / LOOP]
+    -> <계산기>!E19 [GIA VISITATO / LOOP]
+    -> <계산기>!E20 [GIA VISITATO / LOOP]
+    [FORMULA] <계산기>!V31 = =V30*0.5*IF(V29>=100%,100%,V29)
+      [FORMULA] <계산기>!V30 = =IF($E$6="물리",$E$21,$E$22)
+        -> <계산기>!E6 [GIA VISITATO / LOOP]
+        [FORMULA] <계산기>!E21 = =('<계산기>'!$B$20-'<계산기>'!$B$18)*2
+          [FORMULA] <계산기>!B20 = ='<Main>'!$C$12
+            [RAW/INPUT] <Main>!C12 = 196688
+          -> <계산기>!B18 [GIA VISITATO / LOOP]
+        [FORMULA] <계산기>!E22 = =('<계산기>'!$B$21-'<계산기>'!$B$19)*2
+          [FORMULA] <계산기>!B21 = ='<Main>'!$C$12
+            -> <Main>!C12 [GIA VISITATO / LOOP]
+          -> <계산기>!B19 [GIA VISITATO / LOOP]
+      [FORMULA] <계산기>!V29 = =IF(V28*(1+V25)*(1+V22)*(1+V23)+V26>100%,100%,V28*(1+V25)*(1+V22)*(1+V23)+V26)
+        [FORMULA] <계산기>!V28 = =IF(V27<40%,V27,IF(V27<80%,(V27-40%)*0.75+40%,IF(V27<120%,(V27-80%)*0.5+70%,IF(V27<160%,(V27-120%)*0.25+90%,100%))))
+          [FORMULA] <계산기>!V27 = =IF(V20<40%,V20,IF(V20<70%,(V20-40%)*4/3+40%,IF(V20<90%,(V20-70%)*2+80%,(V20-90%)*4+120%)))+V21+V24
+            [FORMULA] <계산기>!V20 = ='<Main>'!$C$19
+              [RAW/INPUT] <Main>!C19 = 0.6197
+            -> <계산기>!V20 [GIA VISITATO / LOOP]
+            -> <계산기>!V20 [GIA VISITATO / LOOP]
+            -> <계산기>!V20 [GIA VISITATO / LOOP]
+            -> <계산기>!V20 [GIA VISITATO / LOOP]
+            -> <계산기>!V20 [GIA VISITATO / LOOP]
+            -> <계산기>!V20 [GIA VISITATO / LOOP]
+            [FORMULA] <계산기>!V21 = ='<교체 정보>'!$FP$21 + '<교체 정보>'!$GO$19 + '<교체 정보>'!$HH$20
+              [FORMULA] <교체 정보>!FP21 = =VLOOKUP($FM$21,$FL$14:$FS$18,FP19,0)
+                -> <교체 정보>!FM21 [GIA VISITATO / LOOP]
+                -> <교체 정보>!FL14 [GIA VISITATO / LOOP]
+                -> <교체 정보>!FS18 [GIA VISITATO / LOOP]
+                [RAW/INPUT] <교체 정보>!FP19 = 5
+              [FORMULA] <교체 정보>!GO19 = =VLOOKUP($GL$19,$GK$14:$GS$16,GO17,0)
+                -> <교체 정보>!GL19 [GIA VISITATO / LOOP]
+                -> <교체 정보>!GK14 [GIA VISITATO / LOOP]
+                -> <교체 정보>!GS16 [GIA VISITATO / LOOP]
+                [RAW/INPUT] <교체 정보>!GO17 = 5
+              [FORMULA] <교체 정보>!HH20 = =VLOOKUP($HE$20,$HD$14:$HJ$17,HH18,0)
+                -> <교체 정보>!HE20 [GIA VISITATO / LOOP]
+                -> <교체 정보>!HD14 [GIA VISITATO / LOOP]
+                -> <교체 정보>!HJ17 [GIA VISITATO / LOOP]
+                [RAW/INPUT] <교체 정보>!HH18 = 5
+            [FORMULA] <계산기>!V24 = =VLOOKUP($E$5,'<목록>'!$R$9:$AC$69,10,0)
+              -> <계산기>!E5 [GIA VISITATO / LOOP]
+              -> <목록>!R9 [GIA VISITATO / LOOP]
+              [RAW/INPUT] <계산기>!AC69 = None
+          -> <계산기>!V27 [GIA VISITATO / LOOP]
+          -> <계산기>!V27 [GIA VISITATO / LOOP]
+          -> <계산기>!V27 [GIA VISITATO / LOOP]
+          -> <계산기>!V27 [GIA VISITATO / LOOP]
+          -> <계산기>!V27 [GIA VISITATO / LOOP]
+          -> <계산기>!V27 [GIA VISITATO / LOOP]
+          -> <계산기>!V27 [GIA VISITATO / LOOP]
+        [FORMULA] <계산기>!V25 = =VLOOKUP($E$5,'<목록>'!$R$9:$AC$69,11,0)
+          -> <계산기>!E5 [GIA VISITATO / LOOP]
+          -> <목록>!R9 [GIA VISITATO / LOOP]
+          -> <계산기>!AC69 [GIA VISITATO / LOOP]
+        [FORMULA] <계산기>!V22 = =('<Main>'!$L$29)%+2%
+          [RAW/INPUT] <Main>!L29 = 11 [MENU A TENDINA: "0,1,2,3,4,5,6,7,8,9,10,11,12,13"]
+        [FORMULA] <계산기>!V23 = =$Q$25
+          -> <계산기>!Q25 [GIA VISITATO / LOOP]
+        [FORMULA] <계산기>!V26 = =VLOOKUP($E$5,'<목록>'!$R$9:$AC$69,12,0)
+          -> <계산기>!E5 [GIA VISITATO / LOOP]
+          -> <목록>!R9 [GIA VISITATO / LOOP]
+          -> <계산기>!AC69 [GIA VISITATO / LOOP]
+        -> <계산기>!V28 [GIA VISITATO / LOOP]
+        -> <계산기>!V25 [GIA VISITATO / LOOP]
+        -> <계산기>!V22 [GIA VISITATO / LOOP]
+        -> <계산기>!V23 [GIA VISITATO / LOOP]
+        -> <계산기>!V26 [GIA VISITATO / LOOP]
+      -> <계산기>!V29 [GIA VISITATO / LOOP]
+    -> <계산기>!E6 [GIA VISITATO / LOOP]
+    -> <계산기>!E19 [GIA VISITATO / LOOP]
+    -> <계산기>!E20 [GIA VISITATO / LOOP]
+  [FORMULA] <계산기>!V39 = =V38
+    [FORMULA] <계산기>!V38 = ='<Main>'!C33
+      [RAW/INPUT] <Main>!C33 = 1.269
+  [FORMULA] <계산기>!V44 = =IF(V43>$V$41,$V$41,V43)
+    [FORMULA] <계산기>!V43 = ='<Main>'!C20
+      [RAW/INPUT] <Main>!C20 = 0.542
+    [RAW/INPUT] <계산기>!V41 = 0.6
+    -> <계산기>!V41 [GIA VISITATO / LOOP]
+    -> <계산기>!V43 [GIA VISITATO / LOOP]
+  [FORMULA] <계산기>!V50 = =V48*'<고급 사용자 모드 계산기>'!$D$60
+    [FORMULA] <계산기>!V48 = ='<Main>'!C22
+      [RAW/INPUT] <Main>!C22 = 0.6729999999999999
+    [FORMULA] <고급 사용자 모드 계산기>!D60 = =IF(D52,D59,1)
+      [FORMULA] <고급 사용자 모드 계산기>!D52 = ='<Items Simulator>'!AT36*'<Items Simulator>'!AZ9
+        [FORMULA] <Items Simulator>!AT36 = =TRUE()
+        [FORMULA] <Items Simulator>!AZ9 = =FALSE()
+      [FORMULA] <고급 사용자 모드 계산기>!D59 = =IF(D58<=0,0,
+ IF(D58<=0.6,0,
+ IF(D58<=1.6, (1/3)*(D58-0.6)/D58,
+ IF(D58<=2.6, 1*((2/3)*(D58-1.6)/D58 + (1/3)*(1/D58)),
+ 1*(1-1.6/D58)))))
+        [FORMULA] <고급 사용자 모드 계산기>!D58 = =D56
+          [FORMULA] <고급 사용자 모드 계산기>!D56 = ='<Items Simulator>'!$AV$38
+            [RAW/INPUT] <Items Simulator>!AV38 = 50
+        -> <고급 사용자 모드 계산기>!D58 [GIA VISITATO / LOOP]
+        -> <고급 사용자 모드 계산기>!D58 [GIA VISITATO / LOOP]
+        -> <고급 사용자 모드 계산기>!D58 [GIA VISITATO / LOOP]
+        -> <고급 사용자 모드 계산기>!D58 [GIA VISITATO / LOOP]
+        -> <고급 사용자 모드 계산기>!D58 [GIA VISITATO / LOOP]
+        -> <고급 사용자 모드 계산기>!D58 [GIA VISITATO / LOOP]
+        -> <고급 사용자 모드 계산기>!D58 [GIA VISITATO / LOOP]
+        -> <고급 사용자 모드 계산기>!D58 [GIA VISITATO / LOOP]
+        -> <고급 사용자 모드 계산기>!D58 [GIA VISITATO / LOOP]
+  [FORMULA] <계산기>!Z24 = =Z19+Z20+Z21+Z22+Z23
+    [FORMULA] <계산기>!Z19 = ='<Main>'!$C$21
+      [RAW/INPUT] <Main>!C21 = 1.515
+    [RAW/INPUT] <계산기>!Z20 = 0.025
+    [FORMULA] <계산기>!Z21 = =VLOOKUP($E$5,'<목록>'!$R$9:$AD$69,13,0)
+      -> <계산기>!E5 [GIA VISITATO / LOOP]
+      -> <목록>!R9 [GIA VISITATO / LOOP]
+      [RAW/INPUT] <계산기>!AD69 = None
+    [FORMULA] <계산기>!Z22 = =$M$36
+      [FORMULA] <계산기>!M36 = =(IF('<Main>'!$D$21='<목록>'!$H$81,M31,0)+IF('<Main>'!$D$22='<목록>'!$H$81,M32,0)+IF('<Main>'!$D$23='<목록>'!$H$81,M33,0))/IF((COUNTIF('<Main>'!$D$21:$G$23,'<목록>'!H81))=0,1,COUNTIF('<Main>'!$D$21:$G$23,'<목록>'!H81))
+        -> <Main>!D21 [GIA VISITATO / LOOP]
+        [FORMULA] <목록>!H81 = =IF($B$3,"보스에게 입히는 피해 증가 (%)","Boss Damage (%)")
+          -> <목록>!B3 [GIA VISITATO / LOOP]
+        -> <계산기>!M31 [GIA VISITATO / LOOP]
+        -> <Main>!D22 [GIA VISITATO / LOOP]
+        -> <목록>!H81 [GIA VISITATO / LOOP]
+        -> <계산기>!M32 [GIA VISITATO / LOOP]
+        -> <Main>!D23 [GIA VISITATO / LOOP]
+        -> <목록>!H81 [GIA VISITATO / LOOP]
+        -> <계산기>!M33 [GIA VISITATO / LOOP]
+        -> <Main>!D21 [GIA VISITATO / LOOP]
+        -> <계산기>!G23 [GIA VISITATO / LOOP]
+        -> <목록>!H81 [GIA VISITATO / LOOP]
+        -> <Main>!D21 [GIA VISITATO / LOOP]
+        -> <계산기>!G23 [GIA VISITATO / LOOP]
+        -> <목록>!H81 [GIA VISITATO / LOOP]
+    [FORMULA] <계산기>!Z23 = ='<교체 정보>'!$FS$21 + '<교체 정보>'!$GC$21 + '<교체 정보>'!$GR$19
+      [FORMULA] <교체 정보>!FS21 = =VLOOKUP($FM$21,$FL$14:$FS$18,FS19,0)
+        -> <교체 정보>!FM21 [GIA VISITATO / LOOP]
+        -> <교체 정보>!FL14 [GIA VISITATO / LOOP]
+        -> <교체 정보>!FS18 [GIA VISITATO / LOOP]
+        [RAW/INPUT] <교체 정보>!FS19 = 8
+      [FORMULA] <교체 정보>!GC21 = =VLOOKUP($FW$21,$FV$14:$GD$18,GC19,0)
+        -> <교체 정보>!FW21 [GIA VISITATO / LOOP]
+        -> <교체 정보>!FV14 [GIA VISITATO / LOOP]
+        -> <교체 정보>!GD18 [GIA VISITATO / LOOP]
+        [RAW/INPUT] <교체 정보>!GC19 = 8
+      [FORMULA] <교체 정보>!GR19 = =VLOOKUP($GL$19,$GK$14:$GS$16,GR17,0)
+        -> <교체 정보>!GL19 [GIA VISITATO / LOOP]
+        -> <교체 정보>!GK14 [GIA VISITATO / LOOP]
+        -> <교체 정보>!GS16 [GIA VISITATO / LOOP]
+        [RAW/INPUT] <교체 정보>!GR17 = 8
+  [FORMULA] <계산기>!AD28 = =AD27
+    [FORMULA] <계산기>!AD27 = =IF(AD19=AD16,AD24,AD25)*AD9 + IF(AD19=AD16,AD25,AD24)*AD10 + IF(AD19=AD15,AD21+AD26,AD20+AD26)*AD11
+      [FORMULA] <계산기>!AD19 = =IF('<Main>'!$L$42,'<고급 사용자 모드 계산기>'!$S$17,IF('<Main>'!$C$29>'<Main>'!$C$30,$AD$16,$AD$15))
+        [FORMULA] <Main>!L42 = =TRUE()
+        [FORMULA] <고급 사용자 모드 계산기>!S17 = =IF(R17>Q17,M19,M20)
+          [FORMULA] <고급 사용자 모드 계산기>!R17 = =R16/($Q$16+$R$16)
+            [FORMULA] <고급 사용자 모드 계산기>!R16 = =IF(S14=O4,R15/(1+R3),R15)
+              [FORMULA] <고급 사용자 모드 계산기>!S14 = ='<Main>'!$M$46
+                [RAW/INPUT] <Main>!M46 = 강초뎀 적용 이전 [MENU A TENDINA: '<고급 사용자 모드 계산기>'!$O$3:$O$4]
+              [FORMULA] <고급 사용자 모드 계산기>!O4 = =IF('<Main>'!$AB$67,"강초뎀 적용 이후","After STR/BRV DMG")
+                -> <Main>!AB67 [GIA VISITATO / LOOP]
+              [FORMULA] <고급 사용자 모드 계산기>!R15 = =IFERROR(R14/($Q$14+$R$14),R10)
+                [FORMULA] <고급 사용자 모드 계산기>!R14 = ='<Main>'!$K$46
+                  [RAW/INPUT] <Main>!K46 = 90
+                [FORMULA] <고급 사용자 모드 계산기>!Q14 = ='<Main>'!$I$46
+                  [RAW/INPUT] <Main>!I46 = 10
+                -> <고급 사용자 모드 계산기>!R14 [GIA VISITATO / LOOP]
+                [FORMULA] <고급 사용자 모드 계산기>!R10 = =IF(N19=M19,P10,Q10)
+                  [FORMULA] <고급 사용자 모드 계산기>!N19 = ='<계산기>'!AD19
+                    -> <계산기>!AD19 [GIA VISITATO / LOOP]
+                  [FORMULA] <고급 사용자 모드 계산기>!M19 = ='<계산기>'!AD15
+                    [RAW/INPUT] <계산기>!AD15 = 초월한
+                  [RAW/INPUT] <고급 사용자 모드 계산기>!P10 = 0.85
+                  [RAW/INPUT] <고급 사용자 모드 계산기>!Q10 = 0.35
+              [FORMULA] <고급 사용자 모드 계산기>!R3 = ='<Main>'!C30
+                [RAW/INPUT] <Main>!C30 = 1.371
+              -> <고급 사용자 모드 계산기>!R15 [GIA VISITATO / LOOP]
+            [FORMULA] <고급 사용자 모드 계산기>!Q16 = =IF(S14=O4,Q15/(1+Q3),Q15)
+              -> <고급 사용자 모드 계산기>!S14 [GIA VISITATO / LOOP]
+              -> <고급 사용자 모드 계산기>!O4 [GIA VISITATO / LOOP]
+              [FORMULA] <고급 사용자 모드 계산기>!Q15 = =IFERROR(Q14/($Q$14+$R$14),R11)
+                -> <고급 사용자 모드 계산기>!Q14 [GIA VISITATO / LOOP]
+                -> <고급 사용자 모드 계산기>!Q14 [GIA VISITATO / LOOP]
+                -> <고급 사용자 모드 계산기>!R14 [GIA VISITATO / LOOP]
+                [FORMULA] <고급 사용자 모드 계산기>!R11 = =1-R10
+                  -> <고급 사용자 모드 계산기>!R10 [GIA VISITATO / LOOP]
+              [FORMULA] <고급 사용자 모드 계산기>!Q3 = ='<Main>'!C29
+                [RAW/INPUT] <Main>!C29 = 1.021
+              -> <고급 사용자 모드 계산기>!Q15 [GIA VISITATO / LOOP]
+            -> <고급 사용자 모드 계산기>!R16 [GIA VISITATO / LOOP]
+          [FORMULA] <고급 사용자 모드 계산기>!Q17 = =Q16/($Q$16+$R$16)
+            -> <고급 사용자 모드 계산기>!Q16 [GIA VISITATO / LOOP]
+            -> <고급 사용자 모드 계산기>!Q16 [GIA VISITATO / LOOP]
+            -> <고급 사용자 모드 계산기>!R16 [GIA VISITATO / LOOP]
+          -> <고급 사용자 모드 계산기>!M19 [GIA VISITATO / LOOP]
+          [FORMULA] <고급 사용자 모드 계산기>!M20 = ='<계산기>'!AD16
+            [RAW/INPUT] <계산기>!AD16 = 강렬한
+        -> <Main>!C29 [GIA VISITATO / LOOP]
+        -> <Main>!C30 [GIA VISITATO / LOOP]
+        -> <계산기>!AD16 [GIA VISITATO / LOOP]
+        -> <계산기>!AD15 [GIA VISITATO / LOOP]
+      -> <계산기>!AD16 [GIA VISITATO / LOOP]
+      [FORMULA] <계산기>!AD24 = =AD20+AD22
+        [FORMULA] <계산기>!AD20 = ='<Main>'!$C$29+AD45
+          -> <Main>!C29 [GIA VISITATO / LOOP]
+          [FORMULA] <계산기>!AD45 = =37%*'<직업별 특이사항>'!$F$7*AB46
+            [RAW/INPUT] <직업별 특이사항>!F7 = 1
+            [FORMULA] <계산기>!AB46 = =FALSE()
+        [FORMULA] <계산기>!AD22 = =VLOOKUP(E$5,'<목록>'!R$9:AF$69,14,0)
+          -> <계산기>!E5 [GIA VISITATO / LOOP]
+          -> <목록>!R9 [GIA VISITATO / LOOP]
+          [RAW/INPUT] <계산기>!AF69 = None
+      [FORMULA] <계산기>!AD25 = =AD21+AD23
+        [FORMULA] <계산기>!AD21 = ='<Main>'!$C$30+AD46
+          -> <Main>!C30 [GIA VISITATO / LOOP]
+          [FORMULA] <계산기>!AD46 = =37%*'<직업별 특이사항>'!$F$7*AB46
+            -> <직업별 특이사항>!F7 [GIA VISITATO / LOOP]
+            -> <계산기>!AB46 [GIA VISITATO / LOOP]
+        [FORMULA] <계산기>!AD23 = =VLOOKUP(E$5,'<목록>'!R$9:AF$69,15,0)
+          -> <계산기>!E5 [GIA VISITATO / LOOP]
+          -> <목록>!R9 [GIA VISITATO / LOOP]
+          -> <계산기>!AF69 [GIA VISITATO / LOOP]
+      [FORMULA] <계산기>!AD9 = ='<고급 사용자 모드 계산기>'!$P$22
+        [FORMULA] <고급 사용자 모드 계산기>!P22 = =IF(N19=M19,T10,T11)
+          -> <고급 사용자 모드 계산기>!N19 [GIA VISITATO / LOOP]
+          -> <고급 사용자 모드 계산기>!M19 [GIA VISITATO / LOOP]
+          [FORMULA] <고급 사용자 모드 계산기>!T10 = =IF($P$14,S10,R10)
+            [FORMULA] <고급 사용자 모드 계산기>!P14 = ='<Main>'!$L$42
+              -> <Main>!L42 [GIA VISITATO / LOOP]
+            [FORMULA] <고급 사용자 모드 계산기>!S10 = =R17
+              -> <고급 사용자 모드 계산기>!R17 [GIA VISITATO / LOOP]
+            -> <고급 사용자 모드 계산기>!R10 [GIA VISITATO / LOOP]
+          [FORMULA] <고급 사용자 모드 계산기>!T11 = =IF($P$14,S11,R11)
+            -> <고급 사용자 모드 계산기>!P14 [GIA VISITATO / LOOP]
+            [FORMULA] <고급 사용자 모드 계산기>!S11 = =Q17
+              -> <고급 사용자 모드 계산기>!Q17 [GIA VISITATO / LOOP]
+            -> <고급 사용자 모드 계산기>!R11 [GIA VISITATO / LOOP]
+      -> <계산기>!AD19 [GIA VISITATO / LOOP]
+      -> <계산기>!AD16 [GIA VISITATO / LOOP]
+      -> <계산기>!AD25 [GIA VISITATO / LOOP]
+      -> <계산기>!AD24 [GIA VISITATO / LOOP]
+      [FORMULA] <계산기>!AD10 = ='<고급 사용자 모드 계산기>'!$Q$22
+        [FORMULA] <고급 사용자 모드 계산기>!Q22 = =1-P22
+          -> <고급 사용자 모드 계산기>!P22 [GIA VISITATO / LOOP]
+      -> <계산기>!AD19 [GIA VISITATO / LOOP]
+      -> <계산기>!AD15 [GIA VISITATO / LOOP]
+      -> <계산기>!AD21 [GIA VISITATO / LOOP]
+      [RAW/INPUT] <계산기>!AD26 = 0
+      -> <계산기>!AD20 [GIA VISITATO / LOOP]
+      -> <계산기>!AD26 [GIA VISITATO / LOOP]
+      [FORMULA] <계산기>!AD11 = ='<고급 사용자 모드 계산기>'!$R$22
+        [RAW/INPUT] <고급 사용자 모드 계산기>!R22 = 0
+  [RAW/INPUT] <계산기>!AH25 = 0
+  [FORMULA] <계산기>!AL26 = =(((1+AL24)*AL13 + (1+AL25)*AL14)/AL15 )-1
+    [FORMULA] <계산기>!AL24 = =(IF(AL22>5%,((AL22*(10*AL22-50%)/50%)+1)*(1+AL19)-1,AL19)+1)*(1+AL21) -1
+      [FORMULA] <계산기>!AL22 = ='<Main>'!$C$27
+        [RAW/INPUT] <Main>!C27 = 0
+      -> <계산기>!AL22 [GIA VISITATO / LOOP]
+      -> <계산기>!AL22 [GIA VISITATO / LOOP]
+      [FORMULA] <계산기>!AL19 = ='<Main>'!$C$24
+        [RAW/INPUT] <Main>!C24 = 0.12
+      -> <계산기>!AL19 [GIA VISITATO / LOOP]
+      [FORMULA] <계산기>!AL21 = ='<Main>'!$C$26
+        [RAW/INPUT] <Main>!C26 = 0.21
+    [FORMULA] <계산기>!AL13 = =VLOOKUP($E$5,'<목록>'!$R$9:$AM$69,21,0)
+      -> <계산기>!E5 [GIA VISITATO / LOOP]
+      -> <목록>!R9 [GIA VISITATO / LOOP]
+      [RAW/INPUT] <계산기>!AM69 = None
+    [FORMULA] <계산기>!AL25 = =(IF(AL22<=5%,(10*AL22*AL22*2+AL23*0.6+1)*(1+AL20)-1,(AL20+1)*(1+AL22+AL23*0.6)-1)+1)*(1+AL21) -1
+      -> <계산기>!AL22 [GIA VISITATO / LOOP]
+      -> <계산기>!AL22 [GIA VISITATO / LOOP]
+      -> <계산기>!AL22 [GIA VISITATO / LOOP]
+      [RAW/INPUT] <계산기>!AL23 = 0
+      [FORMULA] <계산기>!AL20 = ='<Main>'!$C$25
+        [RAW/INPUT] <Main>!C25 = 0.28
+      -> <계산기>!AL20 [GIA VISITATO / LOOP]
+      -> <계산기>!AL22 [GIA VISITATO / LOOP]
+      -> <계산기>!AL23 [GIA VISITATO / LOOP]
+      -> <계산기>!AL21 [GIA VISITATO / LOOP]
+    [FORMULA] <계산기>!AL14 = =VLOOKUP($E$5,'<목록>'!$R$9:$AM$69,22,0)
+      -> <계산기>!E5 [GIA VISITATO / LOOP]
+      -> <목록>!R9 [GIA VISITATO / LOOP]
+      -> <계산기>!AM69 [GIA VISITATO / LOOP]
+    [FORMULA] <계산기>!AL15 = =AL13+AL14
+      -> <계산기>!AL13 [GIA VISITATO / LOOP]
+      -> <계산기>!AL14 [GIA VISITATO / LOOP]
+  [RAW/INPUT] <계산기>!AL36 = 0
+  [RAW/INPUT] <계산기>!AL40 = 0
+  [FORMULA] <계산기>!AP45 = =(1+AP19)*(1+AP20)*(1+AP21)*(1+AP22)*(1+AP23)*(1+AP24)*(1+AP25)*(1+AP26)*(1+AP27)*(1+AP28)*(1+AP29)*(1+AP30)*(1+AP31)*(1+AP32)*(1+AP33)*(1+AP34)*(1+AP35)*(1+AP36)*(1+AP37)*(1+AP38)*(1+AP39)*(1+AP41)*AP40*AP42*AP43-1
+    [RAW/INPUT] <계산기>!AP19 = 0
+    [FORMULA] <계산기>!AP20 = =VLOOKUP(TRUE(),$AP$59:$AR$63,3,0)
+      [FORMULA] <계산기>!AP59 = ='<Main>'!$G$28=AO59
+        -> <Main>!G28 [GIA VISITATO / LOOP]
+        [FORMULA] <계산기>!AO59 = =IF($G$6,"해당사항 없음","N/A")
+          -> <계산기>!G6 [GIA VISITATO / LOOP]
+      [FORMULA] <계산기>!AR63 = =AQ63*AP63
+        [FORMULA] <계산기>!AQ63 = ='<아이템 테이블>'!$AH$188 -1
+          [RAW/INPUT] <아이템 테이블>!AH188 = 1.1536
+        [FORMULA] <계산기>!AP63 = ='<Main>'!$G$28=AO63
+          -> <Main>!G28 [GIA VISITATO / LOOP]
+          [RAW/INPUT] <계산기>!AO63 = 침식된 가시뿔
+    [FORMULA] <계산기>!AP21 = =VLOOKUP(TRUE(),$AP$71:$AR$73,3,0)
+      [FORMULA] <계산기>!AP71 = ='<Main>'!$G$29=AO71
+        [RAW/INPUT] <Main>!G29 = Baryon's Fur Ornament [MENU A TENDINA: '<계산기>'!$AO$71:$AO$73]
+        [FORMULA] <계산기>!AO71 = =IF($G$6,"해당사항 없음","N/A")
+          -> <계산기>!G6 [GIA VISITATO / LOOP]
+      [FORMULA] <계산기>!AR73 = =AQ73*AP73
+        [RAW/INPUT] <계산기>!AQ73 = 0.06
+        [FORMULA] <계산기>!AP73 = ='<Main>'!$G$29=AO73
+          -> <Main>!G29 [GIA VISITATO / LOOP]
+          [FORMULA] <계산기>!AO73 = ='<아이템 테이블>'!$C$269
+            [FORMULA] <아이템 테이블>!C269 = =IF($AP$163,"정예 글리터의 안면갑","Elite Glitter Face Guard")
+              [FORMULA] <아이템 테이블>!AP163 = ='<Main>'!$AB$67
+                -> <Main>!AB67 [GIA VISITATO / LOOP]
+    [FORMULA] <계산기>!AP22 = =VLOOKUP(TRUE(),$AP$66:$AR$68,3,0)
+      [FORMULA] <계산기>!AP66 = ='<Main>'!$G$30=AO66
+        [RAW/INPUT] <Main>!G30 = mirror world ring [MENU A TENDINA: '<계산기>'!$AO$66:$AO$68]
+        [FORMULA] <계산기>!AO66 = =IF($G$6,"해당사항 없음","N/A")
+          -> <계산기>!G6 [GIA VISITATO / LOOP]
+      [FORMULA] <계산기>!AR68 = =AQ68*AP68
+        [FORMULA] <계산기>!AQ68 = ='<아이템 테이블>'!AH324 -1
+          [RAW/INPUT] <아이템 테이블>!AH324 = 1.04
+        [FORMULA] <계산기>!AP68 = ='<Main>'!$G$30=AO68
+          -> <Main>!G30 [GIA VISITATO / LOOP]
+          [FORMULA] <계산기>!AO68 = ='<아이템 테이블>'!C324
+            [FORMULA] <아이템 테이블>!C324 = =IF($AP$163,"거울 세계의 조각","mirror world ring")
+              -> <아이템 테이블>!AP163 [GIA VISITATO / LOOP]
+    [FORMULA] <계산기>!AP23 = =AN5
+      [FORMULA] <계산기>!AN5 = =AM5*AL5
+        [FORMULA] <계산기>!AM5 = ='<교체 정보>'!DY18 -1
+          [RAW/INPUT] <교체 정보>!DY18 = 1.15
+        [FORMULA] <계산기>!AL5 = ='<Main>'!$G$25='<교체 정보>'!$DH$18
+          [RAW/INPUT] <Main>!G25 = Dogma [MENU A TENDINA: '<교체 정보>'!$DH$14:$DI$31]
+          [FORMULA] <교체 정보>!DH18 = =IF($O$9,"신들의 황혼","The Setting Sun")
+            -> <교체 정보>!O9 [GIA VISITATO / LOOP]
+    [FORMULA] <계산기>!AP24 = =AN6
+      [FORMULA] <계산기>!AN6 = =AM6*AL6
+        [FORMULA] <계산기>!AM6 = ='<교체 정보>'!DY17 -1
+          [RAW/INPUT] <교체 정보>!DY17 = 1.15
+        [FORMULA] <계산기>!AL6 = ='<Main>'!$G$25='<교체 정보>'!$DH$17
+          -> <Main>!G25 [GIA VISITATO / LOOP]
+          [FORMULA] <교체 정보>!DH17 = =IF($O$9,"흑백전도","Black and White")
+            -> <교체 정보>!O9 [GIA VISITATO / LOOP]
+    [FORMULA] <계산기>!AP25 = =AN7
+      [FORMULA] <계산기>!AN7 = =AM7*AL7
+        [FORMULA] <계산기>!AM7 = ='<교체 정보>'!DY14 -1
+          [RAW/INPUT] <교체 정보>!DY14 = 1.18
+        [FORMULA] <계산기>!AL7 = ='<Main>'!$G$25='<교체 정보>'!$DH$14
+          -> <Main>!G25 [GIA VISITATO / LOOP]
+          [FORMULA] <교체 정보>!DH14 = =IF($O$9,"순리","Natural Flow")
+            -> <교체 정보>!O9 [GIA VISITATO / LOOP]
+    [FORMULA] <계산기>!AP26 = =AN8
+      [FORMULA] <계산기>!AN8 = =AM8*AL8
+        [FORMULA] <계산기>!AM8 = ='<교체 정보>'!DY15 -1
+          [RAW/INPUT] <교체 정보>!DY15 = 1.25
+        [FORMULA] <계산기>!AL8 = ='<Main>'!$G$25='<교체 정보>'!$DH$15
+          -> <Main>!G25 [GIA VISITATO / LOOP]
+          [FORMULA] <교체 정보>!DH15 = =IF($O$9,"Dogma","Dogma")
+            -> <교체 정보>!O9 [GIA VISITATO / LOOP]
+    [FORMULA] <계산기>!AP27 = =I34*I36
+      [FORMULA] <계산기>!I34 = =IF(I20=TRUE(),IF(I32/I31>100%,100%,I32/I31),0)*IF(I19=TRUE(),1,(1/3))
+        [FORMULA] <계산기>!I20 = ='<Main>'!$H$17=H39
+          [RAW/INPUT] <Main>!H17 = Above [MENU A TENDINA: '<계산기>'!$H$39:$H$40]
+          [FORMULA] <계산기>!H39 = =IF($G$6,"이상","Above")
+            -> <계산기>!G6 [GIA VISITATO / LOOP]
+        [FORMULA] <계산기>!I32 = =IF(I20=TRUE(),I24*(1+I26+I28),0)
+          -> <계산기>!I20 [GIA VISITATO / LOOP]
+          [FORMULA] <계산기>!I24 = =IF(I20=TRUE(),30,0)
+            -> <계산기>!I20 [GIA VISITATO / LOOP]
+          -> <계산기>!I26 [GIA VISITATO / LOOP]
+          -> <계산기>!I28 [GIA VISITATO / LOOP]
+        [FORMULA] <계산기>!I31 = =IF(I20=TRUE(),I23*(1-(I25+I27)),0)
+          -> <계산기>!I20 [GIA VISITATO / LOOP]
+          [RAW/INPUT] <계산기>!I23 = 90
+          -> <계산기>!I25 [GIA VISITATO / LOOP]
+          -> <계산기>!I27 [GIA VISITATO / LOOP]
+        -> <계산기>!I32 [GIA VISITATO / LOOP]
+        -> <계산기>!I31 [GIA VISITATO / LOOP]
+        -> <계산기>!I19 [GIA VISITATO / LOOP]
+      [RAW/INPUT] <계산기>!I36 = 0.07
+    [FORMULA] <계산기>!AP28 = =('<교체 정보>'!$GD$21*'<교체 정보>'!$GS$19*'<교체 정보>'!$FT$21) -1
+      [FORMULA] <교체 정보>!GD21 = =VLOOKUP($FW$21,$FV$14:$GD$18,GD19,0)
+        -> <교체 정보>!FW21 [GIA VISITATO / LOOP]
+        -> <교체 정보>!FV14 [GIA VISITATO / LOOP]
+        -> <교체 정보>!GD18 [GIA VISITATO / LOOP]
+        [RAW/INPUT] <교체 정보>!GD19 = 9
+      [FORMULA] <교체 정보>!GS19 = =VLOOKUP($GL$19,$GK$14:$GS$16,GS17,0)
+        -> <교체 정보>!GL19 [GIA VISITATO / LOOP]
+        -> <교체 정보>!GK14 [GIA VISITATO / LOOP]
+        -> <교체 정보>!GS16 [GIA VISITATO / LOOP]
+        [RAW/INPUT] <교체 정보>!GS17 = 9
+      [FORMULA] <교체 정보>!FT21 = =VLOOKUP($FM$21,$FL$14:$FT$19,FT19,0)
+        -> <교체 정보>!FM21 [GIA VISITATO / LOOP]
+        -> <교체 정보>!FL14 [GIA VISITATO / LOOP]
+        [RAW/INPUT] <교체 정보>!FT19 = 9
+        -> <교체 정보>!FT19 [GIA VISITATO / LOOP]
+    [FORMULA] <계산기>!AP29 = =IF('<Main>'!$J$19=$AP$15,5%,0)
+      [RAW/INPUT] <Main>!J19 = Activated [MENU A TENDINA: '<계산기>'!$AP$15:$AP$16]
+      [FORMULA] <계산기>!AP15 = =IF($G$6,"사용","Activated")
+        -> <계산기>!G6 [GIA VISITATO / LOOP]
+    [FORMULA] <계산기>!AP30 = =('<교체 정보>'!$GI$19*'<교체 정보>'!$HJ$20*'<교체 정보>'!$HO$24) -1
+      [FORMULA] <교체 정보>!GI19 = =VLOOKUP($GG$19,$GF$14:$GI$16,GI17,0)
+        [RAW/INPUT] <교체 정보>!GG19 = <openpyxl.worksheet.formula.ArrayFormula object at 0x00000219BFE99940>
+        [FORMULA] <교체 정보>!GF14 = =IF($O$9,"투지의 물약","Fighter Potion")
+          -> <교체 정보>!O9 [GIA VISITATO / LOOP]
+        [RAW/INPUT] <교체 정보>!GI16 = 1
+        [RAW/INPUT] <교체 정보>!GI17 = 4
+      [FORMULA] <교체 정보>!HJ20 = =VLOOKUP($HE$20,$HD$14:$HJ$17,HJ18,0)
+        -> <교체 정보>!HE20 [GIA VISITATO / LOOP]
+        -> <교체 정보>!HD14 [GIA VISITATO / LOOP]
+        -> <교체 정보>!HJ17 [GIA VISITATO / LOOP]
+        [RAW/INPUT] <교체 정보>!HJ18 = 7
+      [FORMULA] <교체 정보>!HO24 = =VLOOKUP($HM$24,$HL$14:$HO$21,HO22,0)
+        [RAW/INPUT] <교체 정보>!HM24 = <openpyxl.worksheet.formula.ArrayFormula object at 0x00000219BF8354C0>
+        [FORMULA] <교체 정보>!HL14 = =IF($O$9,"지애벞","Extreme Heavenly Love Buff")
+          -> <교체 정보>!O9 [GIA VISITATO / LOOP]
+        [RAW/INPUT] <교체 정보>!HO21 = 1
+        [RAW/INPUT] <교체 정보>!HO22 = 4
+    [FORMULA] <계산기>!AP31 = =('<Main>'!$L$26+2)%
+      [RAW/INPUT] <Main>!L26 = 11 [MENU A TENDINA: "0,1,2,3,4,5,6,7,8,9,10,11,12,13"]
+    [FORMULA] <계산기>!AP32 = =IF(OR(AND('<Main>'!$D$34='<목록>'!$O$106,'<Main>'!$G$34=$S$8),AND('<Main>'!$D$35='<목록>'!$O$106,'<Main>'!$G$35=$S$8)),4%,0)
+      -> <Main>!D34 [GIA VISITATO / LOOP]
+      -> <목록>!O106 [GIA VISITATO / LOOP]
+      -> <Main>!G34 [GIA VISITATO / LOOP]
+      [FORMULA] <계산기>!S8 = =IF($G$6,"5세트","5 Piece")
+        -> <계산기>!G6 [GIA VISITATO / LOOP]
+      -> <Main>!D35 [GIA VISITATO / LOOP]
+      -> <목록>!O106 [GIA VISITATO / LOOP]
+      -> <Main>!G35 [GIA VISITATO / LOOP]
+      -> <계산기>!S8 [GIA VISITATO / LOOP]
+    [RAW/INPUT] <계산기>!AP33 = 0
+    [FORMULA] <계산기>!AP34 = =IF($E$6="물리",M34,M35)
+      -> <계산기>!E6 [GIA VISITATO / LOOP]
+      [FORMULA] <계산기>!M34 = =(IF('<Main>'!$D$21='<목록>'!$H$77,M31,0)+IF('<Main>'!$D$22='<목록>'!$H$77,M32,0)+IF('<Main>'!$D$23='<목록>'!$H$77,M33,0))/IF((COUNTIF('<Main>'!$D$21:$G$23,'<목록>'!H77))=0,1,COUNTIF('<Main>'!$D$21:$G$23,'<목록>'!H77))
+        -> <Main>!D21 [GIA VISITATO / LOOP]
+        [FORMULA] <목록>!H77 = =IF($B$3,"물리 공격력 증가 (%)","Physical Attack Power Increase (%)")
+          -> <목록>!B3 [GIA VISITATO / LOOP]
+        -> <계산기>!M31 [GIA VISITATO / LOOP]
+        -> <Main>!D22 [GIA VISITATO / LOOP]
+        -> <목록>!H77 [GIA VISITATO / LOOP]
+        -> <계산기>!M32 [GIA VISITATO / LOOP]
+        -> <Main>!D23 [GIA VISITATO / LOOP]
+        -> <목록>!H77 [GIA VISITATO / LOOP]
+        -> <계산기>!M33 [GIA VISITATO / LOOP]
+        -> <Main>!D21 [GIA VISITATO / LOOP]
+        -> <계산기>!G23 [GIA VISITATO / LOOP]
+        -> <목록>!H77 [GIA VISITATO / LOOP]
+        -> <Main>!D21 [GIA VISITATO / LOOP]
+        -> <계산기>!G23 [GIA VISITATO / LOOP]
+        -> <목록>!H77 [GIA VISITATO / LOOP]
+      [FORMULA] <계산기>!M35 = =(IF('<Main>'!$D$21='<목록>'!$H$78,M31,0)+IF('<Main>'!$D$22='<목록>'!$H$78,M32,0)+IF('<Main>'!$D$23='<목록>'!$H$78,M33,0))/IF((COUNTIF('<Main>'!$D$21:$G$23,'<목록>'!H78))=0,1,COUNTIF('<Main>'!$D$21:$G$23,'<목록>'!H78))
+        -> <Main>!D21 [GIA VISITATO / LOOP]
+        [FORMULA] <목록>!H78 = =IF($B$3,"마법 공격력 증가 (%)","Magical Attack Power Increase (%)")
+          -> <목록>!B3 [GIA VISITATO / LOOP]
+        -> <계산기>!M31 [GIA VISITATO / LOOP]
+        -> <Main>!D22 [GIA VISITATO / LOOP]
+        -> <목록>!H78 [GIA VISITATO / LOOP]
+        -> <계산기>!M32 [GIA VISITATO / LOOP]
+        -> <Main>!D23 [GIA VISITATO / LOOP]
+        -> <목록>!H78 [GIA VISITATO / LOOP]
+        -> <계산기>!M33 [GIA VISITATO / LOOP]
+        -> <Main>!D21 [GIA VISITATO / LOOP]
+        -> <계산기>!G23 [GIA VISITATO / LOOP]
+        -> <목록>!H78 [GIA VISITATO / LOOP]
+        -> <Main>!D21 [GIA VISITATO / LOOP]
+        -> <계산기>!G23 [GIA VISITATO / LOOP]
+        -> <목록>!H78 [GIA VISITATO / LOOP]
+    [FORMULA] <계산기>!AP35 = =M38
+      [FORMULA] <계산기>!M38 = =(IF('<Main>'!$D$21='<목록>'!$H$79,M31,0)+IF('<Main>'!$D$22='<목록>'!$H$79,M32,0)+IF('<Main>'!$D$23='<목록>'!$H$79,M33,0))/IF((COUNTIF('<Main>'!$D$21:$G$23,'<목록>'!H79))=0,1,COUNTIF('<Main>'!$D$21:$G$23,'<목록>'!H79))
+        -> <Main>!D21 [GIA VISITATO / LOOP]
+        [FORMULA] <목록>!H79 = =IF($B$3,"스킬 데미지 증가 (%)","All Skill Dmg Increase (%)")
+          -> <목록>!B3 [GIA VISITATO / LOOP]
+        -> <계산기>!M31 [GIA VISITATO / LOOP]
+        -> <Main>!D22 [GIA VISITATO / LOOP]
+        -> <목록>!H79 [GIA VISITATO / LOOP]
+        -> <계산기>!M32 [GIA VISITATO / LOOP]
+        -> <Main>!D23 [GIA VISITATO / LOOP]
+        -> <목록>!H79 [GIA VISITATO / LOOP]
+        -> <계산기>!M33 [GIA VISITATO / LOOP]
+        -> <Main>!D21 [GIA VISITATO / LOOP]
+        -> <계산기>!G23 [GIA VISITATO / LOOP]
+        -> <목록>!H79 [GIA VISITATO / LOOP]
+        -> <Main>!D21 [GIA VISITATO / LOOP]
+        -> <계산기>!G23 [GIA VISITATO / LOOP]
+        -> <목록>!H79 [GIA VISITATO / LOOP]
+    [FORMULA] <계산기>!AP36 = ='<교체 정보>'!FB33 -1
+      [FORMULA] <교체 정보>!FB33 = =MAX(EZ22,FG22,EZ27)
+        [FORMULA] <교체 정보>!EZ22 = =VLOOKUP(EX22,$EW$14:$FB$17,5,0)
+          -> <교체 정보>!EX22 [GIA VISITATO / LOOP]
+          -> <교체 정보>!EW14 [GIA VISITATO / LOOP]
+          -> <교체 정보>!FB17 [GIA VISITATO / LOOP]
+        [FORMULA] <교체 정보>!FG22 = =IFERROR(VLOOKUP($FE$22,$FD$14:$FI$17,5,0),1)
+          -> <교체 정보>!FE22 [GIA VISITATO / LOOP]
+          -> <교체 정보>!FD14 [GIA VISITATO / LOOP]
+          -> <교체 정보>!FI17 [GIA VISITATO / LOOP]
+        [FORMULA] <교체 정보>!EZ27 = ='<Main>'!H12 +1
+          [RAW/INPUT] <Main>!H12 = 0
+    [FORMULA] <계산기>!AP37 = ='<교체 정보>'!$FA$33 -1
+      [FORMULA] <교체 정보>!FA33 = =MAX(EY22,FF22,EY27)
+        [FORMULA] <교체 정보>!EY22 = =VLOOKUP(EX22,$EW$14:$FB$17,4,0)
+          -> <교체 정보>!EX22 [GIA VISITATO / LOOP]
+          -> <교체 정보>!EW14 [GIA VISITATO / LOOP]
+          -> <교체 정보>!FB17 [GIA VISITATO / LOOP]
+        [FORMULA] <교체 정보>!FF22 = =IFERROR(VLOOKUP($FE$22,$FD$14:$FI$17,4,0),1)
+          -> <교체 정보>!FE22 [GIA VISITATO / LOOP]
+          -> <교체 정보>!FD14 [GIA VISITATO / LOOP]
+          -> <교체 정보>!FI17 [GIA VISITATO / LOOP]
+        [FORMULA] <교체 정보>!EY27 = =IF(E12="물리",'<Main>'!$H$13,'<Main>'!$H$14) +1
+          [FORMULA] <교체 정보>!E12 = =VLOOKUP('<계산기>'!$E$5,'<목록>'!$R$9:$S$69,2,0)
+            -> <계산기>!E5 [GIA VISITATO / LOOP]
+            -> <목록>!R9 [GIA VISITATO / LOOP]
+            [RAW/INPUT] <교체 정보>!S69 = None
+          [RAW/INPUT] <Main>!H13 = 0
+          [RAW/INPUT] <Main>!H14 = 0
+    [RAW/INPUT] <계산기>!AP38 = 0
+    [FORMULA] <계산기>!AP39 = =AZ21
+      [FORMULA] <계산기>!AZ21 = =IF(AX18='<목록>'!H102,$BC$12,0) + IF(AX18='<목록>'!$H$103,$AY$9,0)
+        [FORMULA] <계산기>!AX18 = ='<Main>'!$J$30
+          -> <Main>!J30 [GIA VISITATO / LOOP]
+        -> <목록>!H102 [GIA VISITATO / LOOP]
+        [FORMULA] <계산기>!BC12 = ='<고급 사용자 모드 계산기>'!$D$37
+          [FORMULA] <고급 사용자 모드 계산기>!D37 = =IFERROR(IF(D35>=E35,((D35-E35)/D35)*20% + (E35/D35)*10%,(D35/E35)*20%*0.5),20%)
+            [FORMULA] <고급 사용자 모드 계산기>!D35 = =IF($D$29,D33,D32)
+              [FORMULA] <고급 사용자 모드 계산기>!D29 = ='<Items Simulator>'!AT22*'<Items Simulator>'!AZ9
+                [FORMULA] <Items Simulator>!AT22 = =FALSE()
+                -> <Items Simulator>!AZ9 [GIA VISITATO / LOOP]
+              [FORMULA] <고급 사용자 모드 계산기>!D33 = ='<Items Simulator>'!AV24
+                [RAW/INPUT] <Items Simulator>!AV24 = 0
+              [RAW/INPUT] <고급 사용자 모드 계산기>!D32 = 1
+            [FORMULA] <고급 사용자 모드 계산기>!E35 = =IF($D$29,E33,E32)
+              -> <고급 사용자 모드 계산기>!D29 [GIA VISITATO / LOOP]
+              [FORMULA] <고급 사용자 모드 계산기>!E33 = ='<Items Simulator>'!AW24
+                [RAW/INPUT] <Items Simulator>!AW24 = 0
+              [RAW/INPUT] <고급 사용자 모드 계산기>!E32 = 0
+            -> <고급 사용자 모드 계산기>!D35 [GIA VISITATO / LOOP]
+            -> <고급 사용자 모드 계산기>!E35 [GIA VISITATO / LOOP]
+            -> <고급 사용자 모드 계산기>!D35 [GIA VISITATO / LOOP]
+            -> <고급 사용자 모드 계산기>!E35 [GIA VISITATO / LOOP]
+            -> <고급 사용자 모드 계산기>!D35 [GIA VISITATO / LOOP]
+            -> <고급 사용자 모드 계산기>!D35 [GIA VISITATO / LOOP]
+            -> <고급 사용자 모드 계산기>!E35 [GIA VISITATO / LOOP]
+        -> <계산기>!AX18 [GIA VISITATO / LOOP]
+        [FORMULA] <목록>!H103 = =IF($B$3,"엑사스케일 - 순환","Exascale Cycle (Blue)")
+          -> <목록>!B3 [GIA VISITATO / LOOP]
+        [FORMULA] <계산기>!AY9 = =IFERROR(AY6*AX6+AY7*AX7,0)
+          [RAW/INPUT] <계산기>!AY6 = 0
+          [RAW/INPUT] <계산기>!AX6 = 0.5
+          [RAW/INPUT] <계산기>!AY7 = 0.16
+          [RAW/INPUT] <계산기>!AX7 = 0.5
+    [FORMULA] <계산기>!AP41 = =AX51
+      [FORMULA] <계산기>!AX51 = =IF(AZ47,4%,AX50*AX49*AZ44)
+        [FORMULA] <계산기>!AZ47 = =IF('<Main>'!J30='<목록>'!H104,TRUE(),FALSE())
+          -> <Main>!J30 [GIA VISITATO / LOOP]
+          [FORMULA] <목록>!H104 = =IF($B$3,"엑사스케일 - 복원","Exascale Restore (Green)")
+            -> <목록>!B3 [GIA VISITATO / LOOP]
+        [RAW/INPUT] <계산기>!AX50 = 0.08
+        [FORMULA] <계산기>!AX49 = =AX48/(AX47+AX48)
+          [RAW/INPUT] <계산기>!AX48 = 30
+          [FORMULA] <계산기>!AX47 = =(AX46*100*(((AX45*100)+10)^2 + ((AX45*100)+5)^2))/(((AX45*100)+5)*((AX45*100)+10)*(2*(AX45*100)+15))
+            [FORMULA] <계산기>!AX46 = ='<고급 사용자 모드 계산기>'!D48
+              [FORMULA] <고급 사용자 모드 계산기>!D48 = =IF(D42,D46,D45)
+                [FORMULA] <고급 사용자 모드 계산기>!D42 = ='<Items Simulator>'!AZ9*'<Items Simulator>'!AT29
+                  -> <Items Simulator>!AZ9 [GIA VISITATO / LOOP]
+                  [FORMULA] <Items Simulator>!AT29 = =FALSE()
+                [FORMULA] <고급 사용자 모드 계산기>!D46 = ='<Items Simulator>'!AV31
+                  [RAW/INPUT] <Items Simulator>!AV31 = 0
+                [RAW/INPUT] <고급 사용자 모드 계산기>!D45 = 1
+            [FORMULA] <계산기>!AX45 = =AL30
+              [FORMULA] <계산기>!AL30 = ='<Main>'!$C$34 + IF('<Main>'!$J$30='<교체 정보>'!$BX$34,8%,0)
+                [RAW/INPUT] <Main>!C34 = 0
+                -> <Main>!J30 [GIA VISITATO / LOOP]
+                [FORMULA] <교체 정보>!BX34 = =BX22
+                  [FORMULA] <교체 정보>!BX22 = ='<목록>'!H103
+                    -> <목록>!H103 [GIA VISITATO / LOOP]
+            -> <계산기>!AX45 [GIA VISITATO / LOOP]
+            -> <계산기>!AX45 [GIA VISITATO / LOOP]
+            -> <계산기>!AX45 [GIA VISITATO / LOOP]
+            -> <계산기>!AX45 [GIA VISITATO / LOOP]
+          -> <계산기>!AX48 [GIA VISITATO / LOOP]
+        [FORMULA] <계산기>!AZ44 = =AX44*AY44
+          [FORMULA] <계산기>!AX44 = =AX13
+            [FORMULA] <계산기>!AX13 = =IF('<Main>'!$J$30='<목록>'!$H$103,TRUE(),FALSE())
+              -> <Main>!J30 [GIA VISITATO / LOOP]
+              -> <목록>!H103 [GIA VISITATO / LOOP]
+          [FORMULA] <계산기>!AY44 = =$AP$11
+            [FORMULA] <계산기>!AP11 = ='<Main>'!G32=$AO$15
+              [RAW/INPUT] <Main>!G32 = Equipped [MENU A TENDINA: '<계산기>'!$AO$15:$AO$16]
+              -> <계산기>!AO15 [GIA VISITATO / LOOP]
+    [FORMULA] <계산기>!AP40 = =AY41
+      [FORMULA] <계산기>!AY41 = =(AY38-1)*AY40 + 1
+        [FORMULA] <계산기>!AY38 = =IF($AD$19=$AD$15,AY37,AY36)*BB38/(BB38+BB39) + IF($AD$19=$AD$15,AY36,AY37)*BB39/(BB38+BB39)
+          -> <계산기>!AD19 [GIA VISITATO / LOOP]
+          -> <계산기>!AD15 [GIA VISITATO / LOOP]
+          [FORMULA] <계산기>!AY37 = =$AY$32*$AY$33*$AY$34
+            [FORMULA] <계산기>!AY32 = =1/(1-AX32)
+              [FORMULA] <계산기>!AX32 = =IF($AH$20>$AY$29,$AY$29,$AH$20)
+                [FORMULA] <계산기>!AH20 = ='<Main>'!$C$32
+                  [RAW/INPUT] <Main>!C32 = 0.35
+                [FORMULA] <계산기>!AY29 = =IF(AX27,AY27,AY28)
+                  [FORMULA] <계산기>!AX27 = ='<Main>'!$C$6='<목록>'!$D$65
+                    -> <Main>!C6 [GIA VISITATO / LOOP]
+                    [FORMULA] <목록>!D65 = =IF('<목록>'!$B$3,"젬블리스","Gembliss")
+                      -> <목록>!B3 [GIA VISITATO / LOOP]
+                  [RAW/INPUT] <계산기>!AY27 = 0.24
+                  [RAW/INPUT] <계산기>!AY28 = 0.35
+                -> <계산기>!AY29 [GIA VISITATO / LOOP]
+                -> <계산기>!AH20 [GIA VISITATO / LOOP]
+            [FORMULA] <계산기>!AY33 = =AX33+1
+              [FORMULA] <계산기>!AX33 = =$AX$13*20%*$AX$6
+                -> <계산기>!AX13 [GIA VISITATO / LOOP]
+                -> <계산기>!AX6 [GIA VISITATO / LOOP]
+            [FORMULA] <계산기>!AY34 = =1/(1-AX34)
+              [FORMULA] <계산기>!AX34 = =AL30
+                -> <계산기>!AL30 [GIA VISITATO / LOOP]
+          [FORMULA] <계산기>!AY36 = =$AY$31*$AY$33*$AY$34
+            [FORMULA] <계산기>!AY31 = =1/(1-AX31)
+              [FORMULA] <계산기>!AX31 = =IF($AH$19>$AY$29,$AY$29,$AH$19)
+                [FORMULA] <계산기>!AH19 = ='<Main>'!$C$31
+                  [RAW/INPUT] <Main>!C31 = 0.35
+                -> <계산기>!AY29 [GIA VISITATO / LOOP]
+                -> <계산기>!AY29 [GIA VISITATO / LOOP]
+                -> <계산기>!AH19 [GIA VISITATO / LOOP]
+            -> <계산기>!AY33 [GIA VISITATO / LOOP]
+            -> <계산기>!AY34 [GIA VISITATO / LOOP]
+          [FORMULA] <계산기>!BB38 = =IF(BB34=AD15,BB35+BB36,BB37)
+            [FORMULA] <계산기>!BB34 = =AD19
+              -> <계산기>!AD19 [GIA VISITATO / LOOP]
+            -> <계산기>!AD15 [GIA VISITATO / LOOP]
+            [FORMULA] <계산기>!BB35 = =AD11
+              -> <계산기>!AD11 [GIA VISITATO / LOOP]
+            [FORMULA] <계산기>!BB36 = =AD9
+              -> <계산기>!AD9 [GIA VISITATO / LOOP]
+            [FORMULA] <계산기>!BB37 = =AD10
+              -> <계산기>!AD10 [GIA VISITATO / LOOP]
+          -> <계산기>!BB38 [GIA VISITATO / LOOP]
+          [FORMULA] <계산기>!BB39 = =IF(BB34=AD16,BB35+BB36,BB37)
+            -> <계산기>!BB34 [GIA VISITATO / LOOP]
+            -> <계산기>!AD16 [GIA VISITATO / LOOP]
+            -> <계산기>!BB35 [GIA VISITATO / LOOP]
+            -> <계산기>!BB36 [GIA VISITATO / LOOP]
+            -> <계산기>!BB37 [GIA VISITATO / LOOP]
+          -> <계산기>!AD19 [GIA VISITATO / LOOP]
+          -> <계산기>!AD15 [GIA VISITATO / LOOP]
+          -> <계산기>!AY36 [GIA VISITATO / LOOP]
+          -> <계산기>!AY37 [GIA VISITATO / LOOP]
+          -> <계산기>!BB39 [GIA VISITATO / LOOP]
+          -> <계산기>!BB38 [GIA VISITATO / LOOP]
+          -> <계산기>!BB39 [GIA VISITATO / LOOP]
+        [FORMULA] <계산기>!AY40 = ='<고급 사용자 모드 계산기>'!$D$24
+          [FORMULA] <고급 사용자 모드 계산기>!D24 = =IF(D19,D22,D21)
+            [FORMULA] <고급 사용자 모드 계산기>!D19 = ='<Items Simulator>'!AZ9*'<Items Simulator>'!AT15
+              -> <Items Simulator>!AZ9 [GIA VISITATO / LOOP]
+              [FORMULA] <Items Simulator>!AT15 = =FALSE()
+            [FORMULA] <고급 사용자 모드 계산기>!D22 = ='<Items Simulator>'!AV17
+              [RAW/INPUT] <Items Simulator>!AV17 = 0
+            [RAW/INPUT] <고급 사용자 모드 계산기>!D21 = 0.24
+    [FORMULA] <계산기>!AP42 = ='<교체 정보>'!EN21
+      [FORMULA] <교체 정보>!EN21 = =1/EN20
+        [RAW/INPUT] <교체 정보>!EN20 = <openpyxl.worksheet.formula.ArrayFormula object at 0x00000219BE4C9160>
+    [FORMULA] <계산기>!AP43 = =VLOOKUP('<Main>'!$G$26,'<교체 정보>'!$DH$39:$DL$42,5,0)
+      [RAW/INPUT] <Main>!G26 = Concerto [MENU A TENDINA: '<교체 정보>'!$DH$39:$DI$42]
+      [FORMULA] <교체 정보>!DH39 = =IF($O$9,"엘리아노드 수호자","Guardian of Elrianode")
+        -> <교체 정보>!O9 [GIA VISITATO / LOOP]
+      [RAW/INPUT] <계산기>!DL42 = None
+  [FORMULA] <계산기>!AT32 = =(AT25+1)*AT31-1
+    [FORMULA] <계산기>!AT25 = =(1-IF(AT24-AT23>=0,AT24-AT23,0))/(1-AT24) - 1
+      [FORMULA] <계산기>!AT24 = ='<Main>'!$L$34
+        [FORMULA] <Main>!L34 = =VLOOKUP(I34,'<목록>'!Q76:S96,2,0)
+          -> <Main>!I34 [GIA VISITATO / LOOP]
+          -> <목록>!Q76 [GIA VISITATO / LOOP]
+          -> <Main>!S96 [GIA VISITATO / LOOP]
+      [FORMULA] <계산기>!AT23 = =IF(AT19+AT20+AT21>$AT$17,$AT$17,AT19+AT20+AT21)+AT22
+        [FORMULA] <계산기>!AT19 = ='<Main>'!$C$14
+          [RAW/INPUT] <Main>!C14 = 0.615
+        [FORMULA] <계산기>!AT20 = ='<교체 정보>'!$FQ$21 + '<교체 정보>'!$GQ$19
+          [FORMULA] <교체 정보>!FQ21 = =VLOOKUP($FM$21,$FL$14:$FS$18,FQ19,0)
+            -> <교체 정보>!FM21 [GIA VISITATO / LOOP]
+            -> <교체 정보>!FL14 [GIA VISITATO / LOOP]
+            -> <교체 정보>!FS18 [GIA VISITATO / LOOP]
+            [RAW/INPUT] <교체 정보>!FQ19 = 6
+          [FORMULA] <교체 정보>!GQ19 = =VLOOKUP($GL$19,$GK$14:$GS$16,GQ17,0)
+            -> <교체 정보>!GL19 [GIA VISITATO / LOOP]
+            -> <교체 정보>!GK14 [GIA VISITATO / LOOP]
+            -> <교체 정보>!GS16 [GIA VISITATO / LOOP]
+            [RAW/INPUT] <교체 정보>!GQ17 = 7
+        [FORMULA] <계산기>!AT21 = ='<교체 정보>'!$GB$21
+          [FORMULA] <교체 정보>!GB21 = =VLOOKUP($FW$21,$FV$14:$GD$18,GB19,0)
+            -> <교체 정보>!FW21 [GIA VISITATO / LOOP]
+            -> <교체 정보>!FV14 [GIA VISITATO / LOOP]
+            -> <교체 정보>!GD18 [GIA VISITATO / LOOP]
+            [RAW/INPUT] <교체 정보>!GB19 = 7
+        [RAW/INPUT] <계산기>!AT17 = 0.6
+        -> <계산기>!AT17 [GIA VISITATO / LOOP]
+        -> <계산기>!AT19 [GIA VISITATO / LOOP]
+        -> <계산기>!AT20 [GIA VISITATO / LOOP]
+        -> <계산기>!AT21 [GIA VISITATO / LOOP]
+        [FORMULA] <계산기>!AT22 = ='<Main>'!$C$15
+          [RAW/INPUT] <Main>!C15 = 0.08
+      -> <계산기>!AT24 [GIA VISITATO / LOOP]
+      -> <계산기>!AT23 [GIA VISITATO / LOOP]
+      -> <계산기>!AT24 [GIA VISITATO / LOOP]
+    [FORMULA] <계산기>!AT31 = =(AT26+1)/(1+AT29)
+      [FORMULA] <계산기>!AT26 = =550%
+      [FORMULA] <계산기>!AT29 = =(1-IF(AT24-55%>=0,AT24-55%,0))/(1-AT24) - 1
+        -> <계산기>!AT24 [GIA VISITATO / LOOP]
+        -> <계산기>!AT24 [GIA VISITATO / LOOP]
+        -> <계산기>!AT24 [GIA VISITATO / LOOP]
+  [FORMULA] <계산기>!AB7 = =IF(AB5,AB4,1)*AB6 +1
+    [FORMULA] <계산기>!AB5 = ='<교체 정보>'!$FR$21+'<교체 정보>'!$GA$21 + '<교체 정보>'!$GP$19
+      [FORMULA] <교체 정보>!FR21 = =VLOOKUP($FM$21,$FL$14:$FS$18,FR19,0)
+        -> <교체 정보>!FM21 [GIA VISITATO / LOOP]
+        -> <교체 정보>!FL14 [GIA VISITATO / LOOP]
+        -> <교체 정보>!FS18 [GIA VISITATO / LOOP]
+        [RAW/INPUT] <교체 정보>!FR19 = 7
+      [FORMULA] <교체 정보>!GA21 = =VLOOKUP($FW$21,$FV$14:$GD$18,GA19,0)
+        -> <교체 정보>!FW21 [GIA VISITATO / LOOP]
+        -> <교체 정보>!FV14 [GIA VISITATO / LOOP]
+        -> <교체 정보>!GD18 [GIA VISITATO / LOOP]
+        [RAW/INPUT] <교체 정보>!GA19 = 6
+      [FORMULA] <교체 정보>!GP19 = =VLOOKUP($GL$19,$GK$14:$GS$16,GP17,0)
+        -> <교체 정보>!GL19 [GIA VISITATO / LOOP]
+        -> <교체 정보>!GK14 [GIA VISITATO / LOOP]
+        -> <교체 정보>!GS16 [GIA VISITATO / LOOP]
+        [RAW/INPUT] <교체 정보>!GP17 = 6
+    [FORMULA] <계산기>!AB4 = =(((1+ AA4 + 1%) / (1+ AA4)) ) -1
+      [FORMULA] <계산기>!AA4 = =IF($E$6="물리",$E$25,$E$26) + AL45
+        -> <계산기>!E6 [GIA VISITATO / LOOP]
+        [FORMULA] <계산기>!E25 = =IF(E23=0,1,E21/E23)-1
+          [FORMULA] <계산기>!E23 = ='<계산기>'!$B$22*1.1
+            [FORMULA] <계산기>!B22 = ='<Main>'!$C$13
+              [RAW/INPUT] <Main>!C13 = 0
+          -> <계산기>!E21 [GIA VISITATO / LOOP]
+          -> <계산기>!E23 [GIA VISITATO / LOOP]
+        [FORMULA] <계산기>!E26 = =IF(E24=0,1,E22/E24)-1
+          [FORMULA] <계산기>!E24 = ='<계산기>'!$B$23*1.1
+            [FORMULA] <계산기>!B23 = ='<Main>'!$C$13
+              -> <Main>!C13 [GIA VISITATO / LOOP]
+          -> <계산기>!E22 [GIA VISITATO / LOOP]
+          -> <계산기>!E24 [GIA VISITATO / LOOP]
+        [FORMULA] <계산기>!AL45 = =(10%*AL43+20%*AL44)*AJ45
+          [FORMULA] <계산기>!AL43 = =(1+AL24)/(2+AL24+AL25)
+            -> <계산기>!AL24 [GIA VISITATO / LOOP]
+            -> <계산기>!AL24 [GIA VISITATO / LOOP]
+            -> <계산기>!AL25 [GIA VISITATO / LOOP]
+          [FORMULA] <계산기>!AL44 = =(1+AL25)/(2+AL24+AL25)
+            -> <계산기>!AL25 [GIA VISITATO / LOOP]
+            -> <계산기>!AL24 [GIA VISITATO / LOOP]
+            -> <계산기>!AL25 [GIA VISITATO / LOOP]
+          [FORMULA] <계산기>!AJ45 = ='<Main>'!$C$6='<목록>'!$D$15
+            -> <Main>!C6 [GIA VISITATO / LOOP]
+            [FORMULA] <목록>!D15 = =IF('<목록>'!$B$3,"메타모르피","Metamorphy")
+              -> <목록>!B3 [GIA VISITATO / LOOP]
+      -> <계산기>!AA4 [GIA VISITATO / LOOP]
+    [FORMULA] <계산기>!AB6 = =AB5*100
+      -> <계산기>!AB5 [GIA VISITATO / LOOP]
+  [FORMULA] <투력상수계산>!O4 = =Y4
+    [FORMULA] <투력상수계산>!Y4 = =PRODUCT(Q4:X4)
+      [RAW/INPUT] <투력상수계산>!Q4 = 0.102198223372405
+      [FORMULA] <투력상수계산>!X4 = ='<고급 사용자 모드 계산기>'!$X$32
+        [FORMULA] <고급 사용자 모드 계산기>!X32 = =IF('<Main>'!$C$6='<목록>'!$D$11,W32,V32)
+          -> <Main>!C6 [GIA VISITATO / LOOP]
+          [FORMULA] <목록>!D11 = =IF('<목록>'!$B$3,"임모탈","Immortal")
+            -> <목록>!B3 [GIA VISITATO / LOOP]
+          [FORMULA] <고급 사용자 모드 계산기>!W32 = =IF(N19=M19,Y20,Y19*W28)/Y23
+            -> <고급 사용자 모드 계산기>!N19 [GIA VISITATO / LOOP]
+            -> <고급 사용자 모드 계산기>!M19 [GIA VISITATO / LOOP]
+            [FORMULA] <고급 사용자 모드 계산기>!Y20 = =X20+1
+              [FORMULA] <고급 사용자 모드 계산기>!X20 = =$P$10*(1+$W$16) + (1-$P$10)*(1+$W$15) -1
+                -> <고급 사용자 모드 계산기>!P10 [GIA VISITATO / LOOP]
+                [FORMULA] <고급 사용자 모드 계산기>!W16 = =V16/(1+$X$11)
+                  [FORMULA] <고급 사용자 모드 계산기>!V16 = =IF(N19=M19,'<투력상수계산>'!$E$4,'<투력상수계산>'!$F$4)
+                    -> <고급 사용자 모드 계산기>!N19 [GIA VISITATO / LOOP]
+                    -> <고급 사용자 모드 계산기>!M19 [GIA VISITATO / LOOP]
+                    [RAW/INPUT] <투력상수계산>!E4 = 1.2
+                    [RAW/INPUT] <투력상수계산>!F4 = 0.9
+                  [FORMULA] <고급 사용자 모드 계산기>!X11 = ='<목록>'!AF11
+                    [RAW/INPUT] <목록>!AF11 = 0.25
+                -> <고급 사용자 모드 계산기>!P10 [GIA VISITATO / LOOP]
+                [FORMULA] <고급 사용자 모드 계산기>!W15 = =V15/(1+$W$11)
+                  [FORMULA] <고급 사용자 모드 계산기>!V15 = =IF(N19=M19,'<투력상수계산>'!$F$4,'<투력상수계산>'!$E$4)
+                    -> <고급 사용자 모드 계산기>!N19 [GIA VISITATO / LOOP]
+                    -> <고급 사용자 모드 계산기>!M19 [GIA VISITATO / LOOP]
+                    -> <투력상수계산>!F4 [GIA VISITATO / LOOP]
+                    -> <투력상수계산>!E4 [GIA VISITATO / LOOP]
+                  [FORMULA] <고급 사용자 모드 계산기>!W11 = ='<목록>'!AE11
+                    [RAW/INPUT] <목록>!AE11 = 0.25
+            [FORMULA] <고급 사용자 모드 계산기>!Y19 = =X19+1
+              [FORMULA] <고급 사용자 모드 계산기>!X19 = =$Q$10*(1+$W$16) + (1-$Q$10)*(1+$W$15) -1
+                -> <고급 사용자 모드 계산기>!Q10 [GIA VISITATO / LOOP]
+                -> <고급 사용자 모드 계산기>!W16 [GIA VISITATO / LOOP]
+                -> <고급 사용자 모드 계산기>!Q10 [GIA VISITATO / LOOP]
+                -> <고급 사용자 모드 계산기>!W15 [GIA VISITATO / LOOP]
+            [FORMULA] <고급 사용자 모드 계산기>!W28 = =W27/W26
+              [FORMULA] <고급 사용자 모드 계산기>!W27 = =$P$10*(1+'<투력상수계산>'!$E$4/(1+$X$11)) + (1-$P$10)*(1+'<투력상수계산>'!$F$4/(1+$W$11))
+                -> <고급 사용자 모드 계산기>!P10 [GIA VISITATO / LOOP]
+                -> <투력상수계산>!E4 [GIA VISITATO / LOOP]
+                -> <고급 사용자 모드 계산기>!X11 [GIA VISITATO / LOOP]
+                -> <고급 사용자 모드 계산기>!P10 [GIA VISITATO / LOOP]
+                -> <투력상수계산>!F4 [GIA VISITATO / LOOP]
+                -> <고급 사용자 모드 계산기>!W11 [GIA VISITATO / LOOP]
+              [FORMULA] <고급 사용자 모드 계산기>!W26 = =$Q$10*(1+'<투력상수계산>'!$F$4/(1+$X$11)) + (1-$Q$10)*(1+'<투력상수계산>'!$E$4/(1+$W$11))
+                -> <고급 사용자 모드 계산기>!Q10 [GIA VISITATO / LOOP]
+                -> <투력상수계산>!F4 [GIA VISITATO / LOOP]
+                -> <고급 사용자 모드 계산기>!X11 [GIA VISITATO / LOOP]
+                -> <고급 사용자 모드 계산기>!Q10 [GIA VISITATO / LOOP]
+                -> <투력상수계산>!E4 [GIA VISITATO / LOOP]
+                -> <고급 사용자 모드 계산기>!W11 [GIA VISITATO / LOOP]
+            [FORMULA] <고급 사용자 모드 계산기>!Y23 = =X23+1
+              [FORMULA] <고급 사용자 모드 계산기>!X23 = =$T$10*(1+$W$16) + (1-$T$10)*(1+$W$15) -1
+                -> <고급 사용자 모드 계산기>!T10 [GIA VISITATO / LOOP]
+                -> <고급 사용자 모드 계산기>!W16 [GIA VISITATO / LOOP]
+                -> <고급 사용자 모드 계산기>!T10 [GIA VISITATO / LOOP]
+                -> <고급 사용자 모드 계산기>!W15 [GIA VISITATO / LOOP]
+          [FORMULA] <고급 사용자 모드 계산기>!V32 = =IF(N19=M19,W20,W19*V28)/W23
+            -> <고급 사용자 모드 계산기>!N19 [GIA VISITATO / LOOP]
+            -> <고급 사용자 모드 계산기>!M19 [GIA VISITATO / LOOP]
+            [FORMULA] <고급 사용자 모드 계산기>!W20 = =V20+1
+              [FORMULA] <고급 사용자 모드 계산기>!V20 = =$P$10*(1+$V$16) + (1-$P$10)*(1+$V$15) -1
+                -> <고급 사용자 모드 계산기>!P10 [GIA VISITATO / LOOP]
+                -> <고급 사용자 모드 계산기>!V16 [GIA VISITATO / LOOP]
+                -> <고급 사용자 모드 계산기>!P10 [GIA VISITATO / LOOP]
+                -> <고급 사용자 모드 계산기>!V15 [GIA VISITATO / LOOP]
+            [FORMULA] <고급 사용자 모드 계산기>!W19 = =V19+1
+              [FORMULA] <고급 사용자 모드 계산기>!V19 = =$Q$10*(1+$V$16) + (1-$Q$10)*(1+$V$15) -1
+                -> <고급 사용자 모드 계산기>!Q10 [GIA VISITATO / LOOP]
+                -> <고급 사용자 모드 계산기>!V16 [GIA VISITATO / LOOP]
+                -> <고급 사용자 모드 계산기>!Q10 [GIA VISITATO / LOOP]
+                -> <고급 사용자 모드 계산기>!V15 [GIA VISITATO / LOOP]
+            [FORMULA] <고급 사용자 모드 계산기>!V28 = =V27/V26
+              [FORMULA] <고급 사용자 모드 계산기>!V27 = =$P$10*(1+'<투력상수계산>'!$E$4) + (1-$P$10)*(1+'<투력상수계산>'!$F$4)
+                -> <고급 사용자 모드 계산기>!P10 [GIA VISITATO / LOOP]
+                -> <투력상수계산>!E4 [GIA VISITATO / LOOP]
+                -> <고급 사용자 모드 계산기>!P10 [GIA VISITATO / LOOP]
+                -> <투력상수계산>!F4 [GIA VISITATO / LOOP]
+              [FORMULA] <고급 사용자 모드 계산기>!V26 = =$Q$10*(1+'<투력상수계산>'!$F$4) + (1-$Q$10)*(1+'<투력상수계산>'!$E$4)
+                -> <고급 사용자 모드 계산기>!Q10 [GIA VISITATO / LOOP]
+                -> <투력상수계산>!F4 [GIA VISITATO / LOOP]
+                -> <고급 사용자 모드 계산기>!Q10 [GIA VISITATO / LOOP]
+                -> <투력상수계산>!E4 [GIA VISITATO / LOOP]
+            [FORMULA] <고급 사용자 모드 계산기>!W23 = =V23+1
+              [FORMULA] <고급 사용자 모드 계산기>!V23 = =$T$10*(1+$V$16) + (1-$T$10)*(1+$V$15) -1
+                -> <고급 사용자 모드 계산기>!T10 [GIA VISITATO / LOOP]
+                -> <고급 사용자 모드 계산기>!V16 [GIA VISITATO / LOOP]
+                -> <고급 사용자 모드 계산기>!T10 [GIA VISITATO / LOOP]
+                -> <고급 사용자 모드 계산기>!V15 [GIA VISITATO / LOOP]
+  -> <계산기>!E5 [GIA VISITATO / LOOP]
+  [FORMULA] <투력상수계산>!B8 = ='<목록>'!D9
+    -> <목록>!D9 [GIA VISITATO / LOOP]
+  [RAW/INPUT] <계산기>!O67 = None
+  [FORMULA] <계산기>!AL46 = =(((1+AL45+E25)/(1+E25))-1)*AJ45+1
+    -> <계산기>!AL45 [GIA VISITATO / LOOP]
+    -> <계산기>!E25 [GIA VISITATO / LOOP]
+    -> <계산기>!E25 [GIA VISITATO / LOOP]
+    -> <계산기>!AJ45 [GIA VISITATO / LOOP]
+  [FORMULA] <투력상수계산>!AA52 = =AB16*AB22*AB28*AB34*AB40
+    [FORMULA] <투력상수계산>!AB16 = =IF(AB14*AB15=1,AB13,1)
+      [FORMULA] <투력상수계산>!AB14 = ='<Main>'!$C$6='<목록>'!$D$30
+        -> <Main>!C6 [GIA VISITATO / LOOP]
+        [FORMULA] <목록>!D30 = =IF('<목록>'!$B$3,"페이탈 팬텀","Fatal Phantom")
+          -> <목록>!B3 [GIA VISITATO / LOOP]
+      [FORMULA] <투력상수계산>!AB15 = ='<Main>'!$L$12='<목록>'!$D$3
+        [RAW/INPUT] <Main>!L12 = N/A [MENU A TENDINA: '<목록>'!$D$3:$D$4]
+        [FORMULA] <목록>!D3 = =IF('<목록>'!$B$3,"사용","Activate")
+          -> <목록>!B3 [GIA VISITATO / LOOP]
+      [RAW/INPUT] <투력상수계산>!AB13 = 0.985
+    [FORMULA] <투력상수계산>!AB22 = =IF(AB21,AB20,1)
+      [FORMULA] <투력상수계산>!AB21 = ='<Main>'!$J$32='<목록>'!$J$103
+        -> <Main>!J32 [GIA VISITATO / LOOP]
+        [FORMULA] <목록>!J103 = =IF($B$3,"어둠의 아트마","Atma of Darkness")
+          -> <목록>!B3 [GIA VISITATO / LOOP]
+      [FORMULA] <투력상수계산>!AB20 = =(1+AB19*0.8)/(1+AB19)
+        [FORMULA] <투력상수계산>!AB19 = ='<교체 정보>'!$EN$15 -1
+          [FORMULA] <교체 정보>!EN15 = =VLOOKUP($EL$12,$EL$4:$ER$8,3,0) +1
+            -> <교체 정보>!EL12 [GIA VISITATO / LOOP]
+            -> <교체 정보>!EL4 [GIA VISITATO / LOOP]
+            -> <교체 정보>!ER8 [GIA VISITATO / LOOP]
+        -> <투력상수계산>!AB19 [GIA VISITATO / LOOP]
+    [FORMULA] <투력상수계산>!AB28 = =IF(AB27,AB26,1)
+      [FORMULA] <투력상수계산>!AB27 = ='<Main>'!$J$30='<목록>'!$H$104
+        -> <Main>!J30 [GIA VISITATO / LOOP]
+        -> <목록>!H104 [GIA VISITATO / LOOP]
+      [RAW/INPUT] <투력상수계산>!AB26 = 1.1333
+    [FORMULA] <투력상수계산>!AB34 = =IF(AB33,AB32,1)
+      [FORMULA] <투력상수계산>!AB33 = ='<Main>'!$J$32='<목록>'!$J$105
+        -> <Main>!J32 [GIA VISITATO / LOOP]
+        -> <목록>!J105 [GIA VISITATO / LOOP]
+      [FORMULA] <투력상수계산>!AB32 = =VLOOKUP('<Main>'!$C$6,$B$8:$P$67,15,0)
+        -> <Main>!C6 [GIA VISITATO / LOOP]
+        -> <투력상수계산>!B8 [GIA VISITATO / LOOP]
+        [RAW/INPUT] <투력상수계산>!P67 = 1
+    [FORMULA] <투력상수계산>!AB40 = =IF(AB39,AB38,1)
+      [FORMULA] <투력상수계산>!AB39 = ='<교체 정보>'!$EL$37
+        [FORMULA] <교체 정보>!EL37 = =COUNTIF('<목록>'!$J$102:$J$107,'<Main>'!$J$32)>0
+          [FORMULA] <목록>!J102 = =IF($B$3,"화염의 아트마","Atma of Fire")
+            -> <목록>!B3 [GIA VISITATO / LOOP]
+          [RAW/INPUT] <교체 정보>!J107 = None
+          -> <Main>!J32 [GIA VISITATO / LOOP]
+      [RAW/INPUT] <투력상수계산>!AB38 = 1.02354145342886
