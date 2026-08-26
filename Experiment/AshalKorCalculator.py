@@ -249,6 +249,7 @@ MARKS = ["N/A", "Mark"]
 # ============================================================
 
 DEFAULT_CONFIG = {
+    "reset_chance": 0.0,
     "titolo_principale": "Dogma",
     "titolo_buff": "Concerto",
     "atma": "Atma of the Stream",
@@ -578,7 +579,13 @@ class AshalKorCalculator(tk.Tk):
             widget.grid(row=row, column=1, sticky="w", padx=5, pady=2)
             row += 1
             return widget
-        
+        # Incisioni Oro
+        ttk.Label(inner, text="RESET CHANCE", font=("TkDefaultFont", 10, "bold")).grid(row=row, column=0, columnspan=2, sticky="w", pady=(10,5))
+        row += 1
+
+        self.kor_vars["reset_chance"] = tk.DoubleVar()
+        create_field("Reset chance %:", self.kor_vars["reset_chance"])
+
         # Titoli
         ttk.Label(inner, text="TITOLI", font=("TkDefaultFont", 10, "bold")).grid(row=row, column=0, columnspan=2, sticky="w", pady=(10,5))
         row += 1
@@ -723,7 +730,7 @@ class AshalKorCalculator(tk.Tk):
         row += 1
         
         self.kor_vars["incisione_oro_attacco_magico"] = tk.DoubleVar()
-        create_field("Attacco Magico %:", self.kor_vars["incisione_oro_attacco_magico"])
+        create_field("Attacco %:", self.kor_vars["incisione_oro_attacco_magico"])
         
         self.kor_vars["incisione_oro_danno_abilita"] = tk.DoubleVar()
         create_field("Danno Abilità %:", self.kor_vars["incisione_oro_danno_abilita"])
@@ -960,6 +967,7 @@ class AshalKorCalculator(tk.Tk):
                 aumento_danno_tutte_abilita=(data["all_skill_dmg"] or 0) / 100.0,
                 
                 # Dalla config KOR
+                reset_chance = config.get("reset_chance","RESET_CHANCE")/100,
                 titolo_principale=config.get("titolo_principale", "Dogma"),
                 titolo_buff=config.get("titolo_buff", "Concerto"),
                 atma=config.get("atma", "Atma of the Stream"),
@@ -999,7 +1007,6 @@ class AshalKorCalculator(tk.Tk):
                 attacco_magico_arma=0.0,
                 adattamento_iper=config.get("adattamento_iper", 0.0) / 100,
                 danno_condizionale_hp_bonus=0.0,
-                probabilita_reset_ricarica=0.0,
                 furniture_buff=config.get("furniture_buff", "N/A"),           # <-- AGGIUNTO
                 elixir_buff=config.get("elixir_buff", "N/A"),                 # <-- AGGIUNTO
                 event_buff=config.get("event_buff", "N/A"),                   # <-- AGGIUNTO

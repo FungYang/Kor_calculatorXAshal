@@ -142,7 +142,7 @@ class CharacterInput:
     attacco_magico_arma: float = 0.0
     adattamento_iper: float = 0.0
     danno_condizionale_hp_bonus: float = 0.0
-    probabilita_reset_ricarica: float = 0.0
+    reset_chance: float = 0.0
 
      # ============================================================
     # BUFF AMBIENTE / EVENTO (DA AGGIUNGERE!)
@@ -248,9 +248,6 @@ class CharacterInput:
     def all_skill_damage(self) -> float:
         return self.aumento_danno_tutte_abilita
 
-    @property
-    def cooldown_reset_chance(self) -> float:
-        return self.probabilita_reset_ricarica
 
     @property
     def party_crit_damage(self) -> float:
@@ -405,14 +402,14 @@ class KorCalculator:
     def calculate(self, char: CharacterInput) -> float:
         # return self.calculate_with_trace(char).values["calc_E44"]
         trace = self.calculate_with_trace(char)
-        # print("\n🔍 TRACE COMPLETO (TUTTI I VALORI)")
-        # print("=" * 80)
-        # for key in sorted(trace.values.keys()):
-        #     value = trace.values[key]
-        #     if isinstance(value, (int, float)):
-        #         print(f"{key:30} = {value:.10f}")
-        #     else:
-        #         print(f"{key:30} = {value}")
+        print("\n🔍 TRACE COMPLETO (TUTTI I VALORI)")
+        print("=" * 80)
+        for key in sorted(trace.values.keys()):
+            value = trace.values[key]
+            if isinstance(value, (int, float)):
+                print(f"{key:30} = {value:.10f}")
+            else:
+                print(f"{key:30} = {value}")
         return trace.values["calc_E44"]
 
     def calculate_with_trace(self, char: CharacterInput) -> CalculationTrace:
@@ -968,7 +965,7 @@ class KorCalculator:
         )
         factors = [
             1 + ap20, 1 + ap21, 1 + ap22, 1 + ap23, 1 + ap24, 1 + ap25, 1 + ap26,
-            1 + ap27, 1 + ap28, 1 + ap29, 1 + ap30 - 1, 1 + ap31, 1 + ap32,
+            1 + ap27, 1 + ap28, 1 + ap29, ap30 , 1 + ap31, 1 + ap32,
             1 + ap33, 1 + ap34, 1 + ap35, 1 + ap36, 1 + ap37, 1 + ap38,
             1 + ap39, 1 + ap41,
         ]
@@ -1139,7 +1136,7 @@ class KorCalculator:
             AB28 = 1.1333
         AB34 = 1
         if(char.atma == "Atma of Forest"):
-            AB34 = TABLE2.get(char.campo_riferimento, 0.0)
+            AB34 = TABLE2.get(classe, 0.0)
         AB40 = 1
         if(char.atma == "Atma of the Stream"):
             AB40 = 1.02354145342886
