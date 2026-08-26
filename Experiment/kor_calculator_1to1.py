@@ -422,6 +422,8 @@ class KorCalculator:
         # ================================================================
         # <계산기>!E5:E6 / attack base
         # ================================================================
+
+        
         calc_E5 = cls
         calc_E6 = self._attack_type(cls)
         s("calc_E5", calc_E5)
@@ -913,22 +915,45 @@ class KorCalculator:
         }
 
     def _skill_uptime(self, char: CharacterInput, adv: dict[str, Any], primary_line: str) -> float:
-        # AX31/32 cap, AY31/32 inverse cooldown, AY38 weighted by STR/BRV shares,
-        # AY41 = (AY38-1)*0.24 + 1.
+        # 1. Cap massimo per cooldown reduction
         cap = 0.24 if char.classe == "Gembliss" else 0.35
+        
+        # 2. Strength e Bravery CDR con cap
         strength_cd = min(char.strength_cooldown_reduction, cap)
         bravery_cd = min(char.bravery_cooldown_reduction, cap)
+        
+        # 3. Tassi di utilizzo base (inverso del CDR)
         strength_rate = 1 / (1 - strength_cd) if strength_cd < 1 else 1.0
         bravery_rate = 1 / (1 - bravery_cd) if bravery_cd < 1 else 1.0
+        
+        # 4. Probabilità media di reset cooldown (AL30)
+        # AL30 = reset_chance + 8% se Exascale Blue (순환) è equipaggiato
+        reset_chance = char.reset_chance
+        if char.set_effect_name == "Exascale Cycle (Blue)":
+            reset_chance += 0.08
+        reset_multiplier = 1 / (1 - reset_chance) if reset_chance < 1 else 1.0
+        
+        # 5. Accelerazione ciclo (AX33) - solo se Exascale Blue
+        cycle_acceleration = 1.0
+        if char.set_effect_name == "Exascale Cycle (Blue)":
+            # AX13 = 1, AX6 = 0.5, quindi AX33 = 1 + 1*0.2*0.5 = 1.10
+            cycle_acceleration = 1.10  # AX33 + 1
+        
+        # 6. Tasso di utilizzo finale per Strength e Bravery
+        strength_final = strength_rate * cycle_acceleration * reset_multiplier
+        bravery_final = bravery_rate * cycle_acceleration * reset_multiplier
+        
+        # 7. Weighted average basato sulle share
         primary_share = adv["primary_share"]
         secondary_share = 1 - primary_share
+        
         if primary_line == "Bravery":
-            raw = bravery_rate * primary_share + strength_rate * secondary_share
+            raw = bravery_final * primary_share + strength_final * secondary_share
         else:
-            raw = strength_rate * primary_share + bravery_rate * secondary_share
-        # <계산기>!AY33 = AX33 + 1; AX33 is 10% only for Exascale Cycle (Blue).
-        cycle_multiplier = 1.10 if char.set_effect_name == "Exascale Cycle (Blue)" else 1.0
-        raw *= cycle_multiplier
+            raw = strength_final * primary_share + bravery_final * secondary_share
+        
+        # 8. Applica correzione K (0.24)
+        # AP40 = (AY38 - 1) * 0.24 + 1
         return (raw - 1) * 0.24 + 1
 
     def _skill_damage_chain(self, *, char: CharacterInput, cls: str, party: dict[str, float], class_value, skill_uptime: float, e25: float, e26: float) -> dict[str, float]:
@@ -1007,6 +1032,8 @@ class KorCalculator:
 
     def _atma_final_multiplier(self, char: CharacterInput) -> float:
         effects = ATMA_TYPES.get(char.atma, "N/A")
+        if effects == "Forest":
+            return 1
         return 1 + ATMA_EFFECT_BY_RARITY.get(effects, {}).get(char.atma_rarity, 0.0)
 
     def _title_buff_multiplier(self, classe: str, title: str) -> float:
@@ -1136,7 +1163,7 @@ class KorCalculator:
             AB28 = 1.1333
         AB34 = 1
         if(char.atma == "Atma of Forest"):
-            AB34 = TABLE2.get(classe, 0.0)
+            AB34 =1.02354145342886
         AB40 = 1
         if(char.atma == "Atma of the Stream"):
             AB40 = 1.02354145342886

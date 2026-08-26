@@ -311,7 +311,7 @@ ATMA_EFFECT_BY_RARITY = {
     "Fire":     {"Unique": 0.20, "Elite": 0.16, "Rare": 0.13, "Common": 0.10, "N/A": 0.00},
     "Darkness": {"Unique": 0.25, "Elite": 0.21, "Rare": 0.18, "Common": 0.15, "N/A": 0.00},
     "Earth":    {"Unique": 0.20, "Elite": 0.16, "Rare": 0.13, "Common": 0.10, "N/A": 0.00},
-    "Forest":   {"Unique": 0.20, "Elite": 0.16, "Rare": 0.13, "Common": 0.10, "N/A": 0.00},
+    "Forest":   {"Unique": 0.30, "Elite": 0.26, "Rare": 0.23, "Common": 0.20, "N/A": 0.00},
     "Stream":   {"Unique": 0.20, "Elite": 0.16, "Rare": 0.13, "Common": 0.10, "N/A": 0.00},
     "Wind":     {"Unique": 0.004, "Elite": 0.003, "Rare": 0.002, "Common": 0.000, "N/A": 0.00},
     "N/A":      {"Unique": 0.0, "Elite": 0.0, "Rare": 0.0, "Common": 0.0, "N/A": 0.0},
