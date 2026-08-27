@@ -26,7 +26,7 @@ from kor_calculator_1to1 import CharacterInput, KorCalculator
 
 BASE_DIR = Path(__file__).resolve().parent
 CONFIG_FILE = BASE_DIR / "kor_config.json"
-DEFAULT_URL = "https://www.ashal.eu/calcs/equip?$41&slmaw2ww2ow2ow2ow2ow2iw2E1wU!3w102080gxk!jgwxx424448ggwx1224488ggww12I5j1g!2g0w10204x1E!i1i2y54agkwExh2y54a8kgExh2y55oaC4E!22080g0w235e!i2w54ackgExh2y54a8kgExh2y54ab0lc1w01020401046as!i98igAx8yh4y94i8Ah8yh4y94i8AlwGj33gEg0w0wg0w2E!410204080g0w10204080g0w10204080g0wc0o0M1w3060c0o0M080w102x222AsSwa8v24k_69JYAgU!3ew!214!36Qw!2866!2_!3aEggcpw!212oCi2g20k4x0w08!317EM04080g0w107!2w108!2c08!bc!dc!4M!8c0801!9c!31!818Gz4zkh6j3xwg!41BAOO0Opcw!45E0E0J0Qc!5k&2wa58kaMEmxma0Im1FI0vE52M8fw910946iceB8uC0dG0rl0SO0zI0i!2zM0r022!2A08Q4hM27w45y8c4gs8wQg4M07gj_yHj0bc6&--------------------ciEkwyL&zmsEpaEcyw&0&&"
+DEFAULT_URL = "https://www.ashal.eu/calcs/equip?$41&0Bmaw2sw2kw2kw2kw2kw2g!31wU!3w102080gxk!jgwxx424448ggwx12244888g0w12I5j1g!2g0w10204N1E!i1x3264c8ogMxx3264c8ogMxx3265oaC4E!22080g0w235e!i2w54ackgExh2y54a8kgExh2y54ab0lc1w!2A20401044as!i94i8Ah8yh4y94i8Ah8yh4y94i8AlwGj33gEg0w0wg0w2E!410204080g0w10204080g0w10204080g0wc0o0M1w3060c0o0M080w102w202ws6wa8v24k_69JYAgU!3ew!214!36Q28w5w!3_!3boM84pw!2138C62hh904x0w08!317EM04080g0w108!2w1080Ew!5143c48c0w4080g0B!4A8w!4M4yac!2A0w!3104C!6w0801!818Gz5Ao52D61Mg!41BAOO0Opcw!45E0E0J0Qc!5k&050kagElxgJ2Ik1oI3jo0-ga5wgv0i20i8cAotagZc0rk0SG1xU11oy314728d41c01Q4-EGQM2P1Au0SO1&--------------------ciEkwyL&z6sEpaE2qw&8&!-!U5!J&"
 
 
 # ============================================================
@@ -275,7 +275,6 @@ DEFAULT_CONFIG = {
     "scarpe_livello_potenziamento": 0,
     "guanti_livello_potenziamento": 0,        # <-- AGGIUNTO
     "set_effect": "N/A",
-    "buff_equip_supporto": "N/A",
     "god_buff": "N/A",
     "accessorio_volto": "N/A",
     "accessori_impero_3pezzi": "N/A",
@@ -681,14 +680,10 @@ class AshalKorCalculator(tk.Tk):
         create_field("Set Effect:", self.kor_vars["set_effect"], SET_EFFECTS)
         
         # Buffs
-        ttk.Label(inner, text="BUFF", font=("TkDefaultFont", 10, "bold")).grid(row=row, column=0, columnspan=2, sticky="w", pady=(10,5))
-        row += 1
+        # ttk.Label(inner, text="BUFF", font=("TkDefaultFont", 10, "bold")).grid(row=row, column=0, columnspan=2, sticky="w", pady=(10,5))
+        # row += 1
+    
         
-        self.kor_vars["buff_equip_supporto"] = tk.StringVar()
-        create_field("Buff Equip Supporto:", self.kor_vars["buff_equip_supporto"], BUFF_EQUIP)
-        
-        self.kor_vars["god_buff"] = tk.StringVar()
-        create_field("God Buff:", self.kor_vars["god_buff"], GOD_BUFF)
         
         # Accessori
         ttk.Label(inner, text="ACCESSORI", font=("TkDefaultFont", 10, "bold")).grid(row=row, column=0, columnspan=2, sticky="w", pady=(10,5))
@@ -710,20 +705,20 @@ class AshalKorCalculator(tk.Tk):
         create_field("Orecchino Antenna:", self.kor_vars["orecchino_antenna"], ORECCHINO)
         
         # Buff Party
-        ttk.Label(inner, text="BUFF PARTY", font=("TkDefaultFont", 10, "bold")).grid(row=row, column=0, columnspan=2, sticky="w", pady=(10,5))
-        row += 1
+        # ttk.Label(inner, text="BUFF PARTY", font=("TkDefaultFont", 10, "bold")).grid(row=row, column=0, columnspan=2, sticky="w", pady=(10,5))
+        # row += 1
         
-        self.kor_vars["buff_party_danno_critico"] = tk.DoubleVar()
-        create_field("Danno Critico:", self.kor_vars["buff_party_danno_critico"])
+        # self.kor_vars["buff_party_danno_critico"] = tk.DoubleVar()
+        # create_field("Danno Critico:", self.kor_vars["buff_party_danno_critico"])
         
-        self.kor_vars["buff_party_danno_abilita"] = tk.DoubleVar()
-        create_field("Danno Abilità:", self.kor_vars["buff_party_danno_abilita"])
+        # self.kor_vars["buff_party_danno_abilita"] = tk.DoubleVar()
+        # create_field("Danno Abilità:", self.kor_vars["buff_party_danno_abilita"])
         
-        self.kor_vars["buff_party_attacco_fisico"] = tk.DoubleVar()
-        create_field("Attacco Fisico:", self.kor_vars["buff_party_attacco_fisico"])
+        # self.kor_vars["buff_party_attacco_fisico"] = tk.DoubleVar()
+        # create_field("Attacco Fisico:", self.kor_vars["buff_party_attacco_fisico"])
         
-        self.kor_vars["buff_party_attacco_magico"] = tk.DoubleVar()
-        create_field("Attacco Magico:", self.kor_vars["buff_party_attacco_magico"])
+        # self.kor_vars["buff_party_attacco_magico"] = tk.DoubleVar()
+        # create_field("Attacco Magico:", self.kor_vars["buff_party_attacco_magico"])
         
         # Incisioni Oro
         ttk.Label(inner, text="INCISIONI ORO", font=("TkDefaultFont", 10, "bold")).grid(row=row, column=0, columnspan=2, sticky="w", pady=(10,5))
@@ -754,6 +749,9 @@ class AshalKorCalculator(tk.Tk):
                 # === BUFF AMBIENTE ===
         ttk.Label(inner, text="BUFF AMBIENTE", font=("TkDefaultFont", 10, "bold")).grid(row=row, column=0, columnspan=2, sticky="w", pady=(10,5))
         row += 1
+
+        self.kor_vars["god_buff"] = tk.StringVar()
+        create_field("God Buff:", self.kor_vars["god_buff"], GOD_BUFF)
         
         self.kor_vars["furniture_buff"] = tk.StringVar()
         create_field("Furniture Buff:", self.kor_vars["furniture_buff"], FURNITURE_BUFFS)
@@ -841,6 +839,7 @@ class AshalKorCalculator(tk.Tk):
                 self.config[key] = var.get()
             except Exception:
                 pass
+
         save_config(self.config)
     
     def log(self, message):
@@ -993,7 +992,6 @@ class AshalKorCalculator(tk.Tk):
                 scarpe_livello_potenziamento=config.get("scarpe_livello_potenziamento", 0),
                 guanti_livello_potenziamento=config.get("guanti_livello_potenziamento", 0),  # <-- AGGIUNTO
                 set_effect=config.get("set_effect", "N/A"),
-                buff_equip_supporto=config.get("buff_equip_supporto", "N/A"),
                 god_buff=config.get("god_buff", "N/A"),
                 accessorio_volto=config.get("accessorio_volto", "N/A"),
                 accessori_impero_3pezzi=config.get("accessori_impero_3pezzi", "N/A"),

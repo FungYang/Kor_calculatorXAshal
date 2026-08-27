@@ -120,7 +120,6 @@ class CharacterInput:
     guanti_livello_potenziamento: int = 0
 
     set_effect: str = "N/A"
-    buff_equip_supporto: str = "N/A"
     god_buff: str = "N/A"
 
     accessorio_viso_basso: str = "N/A"   # <-- AGGIUNGI
@@ -476,7 +475,9 @@ class KorCalculator:
         calc_Q27 = self._pet_encouragement_average_probability(char)
         calc_Q28 = self._gold_imprint(char, "Critical Damage")
         calc_Q29 = self._support_party_multiplier(char, "crit_damage") - 1.0
-
+        if char.set_effect_name == "Exascale Compute (Red)" or char.set_effect_name == "Exascale Cycle (Blue)":
+            calc_Q29 = 0.1
+        
         calc_Q40 = (1 + calc_Q24) * (1 + calc_Q25) * (1 + calc_Q31) - 1
         calc_Q41 = calc_Q32 - calc_Q37
         calc_Q42 = clamp(calc_Q39 * (1 + calc_Q40) + calc_Q41, 0.0, 1.0)
@@ -717,6 +718,7 @@ class KorCalculator:
         print(calc_Q50)
         print(calc_V32)
         print(calc_V39)
+        print(calc_V44)
         print(calc_V50)
         print(calc_Z24)
         print( calc_AD28)
@@ -782,7 +784,12 @@ class KorCalculator:
         }
 
     def _support_party_multiplier(self, char: CharacterInput, key: str) -> float:
-        return SUPPORT_BUFFS.get(char.support_buff, SUPPORT_BUFFS["N/A"]).get(key, 1.0)
+        tmp=0
+        exascale = char.set_effect_name
+        if(exascale == "Exascale Restore (Green)" and key == "attack"):
+            tmp=1.1
+           
+        return max(tmp,SUPPORT_BUFFS.get(char.support_buff, SUPPORT_BUFFS["N/A"]).get(key, 1.0))
 
     def _gold_imprint(self, char: CharacterInput, target: str) -> float:
         """Gold engraving contribution from the public CharacterInput fields."""
@@ -838,7 +845,7 @@ class KorCalculator:
     def _pet_encouragement_average_probability(self, char: CharacterInput) -> float:
         # Q27 = I33. Calcola la probabilità media di Incoraggiamento.
         # Accetta sia "Buff" che "In Use" come pet attivo
-        if char.pet_mode not in ["Buff", "In Use"] or char.pet_threshold != "Above":
+        if char.pet_mode not in ["Buff", "In Use"]:
             return 0.0
         
         # Valori dal workbook
@@ -1028,7 +1035,19 @@ class KorCalculator:
         return SET_EFFECTS.get(char.set_effect_name, {}).get("skill", 0.0)
 
     def _set_effect_skill_bonus(self, char: CharacterInput) -> float:
-        return SET_EFFECTS.get(char.set_effect_name, {}).get("final", 0.0)
+        if(char.set_effect != "Exascale Cycle (Blue)"):
+            return SET_EFFECTS.get(char.set_effect_name, {}).get("final", 0.0)
+        AZ44 = 0
+        if char.antenna_earring == "Equipped":
+            AZ44 =1
+        AX50 =0.08
+        AX48 = 30
+        AX46 = 1
+        AX45 = char.reset_chance + 0.08
+        AX47 = (AX46*100*(((AX45*100)+10)**2 + ((AX45*100)+5)**2))/(((AX45*100)+5)*((AX45*100)+10)*(2*(AX45*100)+15)) 
+        AX49 = AX48/(AX47 +AX48)
+        AP41 = AX50 * AX49* AZ44
+        return AP41
 
     def _atma_final_multiplier(self, char: CharacterInput) -> float:
         effects = ATMA_TYPES.get(char.atma, "N/A")
@@ -1163,9 +1182,9 @@ class KorCalculator:
             AB28 = 1.1333
         AB34 = 1
         if(char.atma == "Atma of Forest"):
-            AB34 =1.02354145342886
+            AB34 = self.table2.get(classe, 0.0)
         AB40 = 1
-        if(char.atma == "Atma of the Stream"):
+        if(char.atma != "N/A"):
             AB40 = 1.02354145342886
 
         class_factor_3 = AB16*AB22*AB28*AB34*AB40

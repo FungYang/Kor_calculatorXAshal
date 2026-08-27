@@ -355,7 +355,7 @@ RING_ITEM_BONUS = {
 FURNITURE_BUFFS = {
     "Furniture Blessing (Enhanced)": {"crit": 0.05, "maximize": 0.05, "adaptation": 0.00, "attack": 0.00, "final": 1.00, "boss": 0.02, "crit_damage": 0.0},
     "Denifs Blessing":              {"crit": 0.05, "maximize": 0.05, "adaptation": 0.00, "attack": 0.00, "final": 1.00, "boss": 0.00, "crit_damage": 0.0},
-    "Raid Party’s Resolve":         {"crit": 0.00, "maximize": 0.00, "adaptation": 0.02, "attack": 0.00, "final": 1.00, "boss": 0.02, "crit_damage": 0.0},
+    "Raid Party's Resolve":         {"crit": 0.00, "maximize": 0.00, "adaptation": 0.02, "attack": 0.00, "final": 1.00, "boss": 0.02, "crit_damage": 0.0},
     "Coexistence buff":             {"crit": 0.00, "maximize": 0.00, "adaptation": 0.03, "attack": 0.00, "final": 1.05, "boss": 0.00, "crit_damage": 0.0},
     "N/A":                           {"crit": 0.00, "maximize": 0.00, "adaptation": 0.00, "attack": 0.00, "final": 1.00, "boss": 0.00, "crit_damage": 0.0},
 }
@@ -388,7 +388,7 @@ SUPPORT_BUFFS = {
     },
     "Activated 2 (Party Crit, Phys, Mag. Atk 10%)": {
         "crit": 0.00, "maximize": 0.00, "boss": 0.00,
-        "final": 1.00, "crit_damage": 1.00, "skill_damage": 1.10, "attack": 1.10,
+        "final": 1.00, "crit_damage": 1.10, "skill_damage": 1.10, "attack": 1.10,
     },
     "Activated 3 (Party Crit 10%)": {
         "crit": 0.00, "maximize": 0.00, "boss": 0.00,
