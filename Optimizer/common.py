@@ -6,6 +6,7 @@ import time
 from pathlib import Path
 from itertools import combinations
 from functools import lru_cache
+from kor_calculator_1to1 import CharacterInput, KorCalculator
 
 try:
     from playwright.sync_api import sync_playwright
@@ -666,19 +667,85 @@ def apply_combination(page, combination, previous_combination=None, previous_pow
 
 
 # ================================================================
-# KOR CALCULATOR INTEGRATION
+# PATCH per common.py — sostituisci il blocco
+# "KOR CALCULATOR INTEGRATION" con quanto segue.
 # ================================================================
 
-# Configurazione fissa per KOR Calculator
+# Configurazione KOR completa. Viene sovrascritta a runtime da
+# kor_config_window.py (che fa KOR_CONFIG.clear() + .update(...)),
+# ma qui teniamo dei default sensati nel caso il json non esista
+# ancora o manchi qualche chiave.
 KOR_CONFIG = {
+    "reset_chance": 0.0,
     "titolo_principale": "Dogma",
     "titolo_buff": "Concerto",
     "atma": "Atma of the Stream",
+    "atma_rarita": "Unique",
     "artefatto_slot1_colore": "Yellow",
     "artefatto_slot1_pezzi": "5 Piece",
     "artefatto_slot2_colore": "Yellow",
     "artefatto_slot2_pezzi": "1 Piece or Not Equipped",
+    "campo_riferimento": "Default\n(2026-01-16)",
+    "pet_incoraggiamento": "N/A",
+    "pet_upgrade_soglia": "Above",
+    "pet_bonus1_tipo": "N/A",
+    "pet_bonus1_valore": 0.0,
+    "pet_bonus2_tipo": "N/A",
+    "pet_bonus2_valore": 0.0,
+    "incisione_oro_attacco_magico": 0.0,
+    "incisione_oro_danno_abilita": 0.0,
+    "incisione_oro_danno_critico": 0.0,
+    "arma_tipo": "N/A",
+    "arma_livello_potenziamento": 0,
+    "top_livello_potenziamento": 0,
+    "bottom_livello_potenziamento": 0,
+    "scarpe_livello_potenziamento": 0,
+    "guanti_livello_potenziamento": 0,
+    "set_effect": "N/A",
+    "god_buff": "N/A",
+    "accessorio_volto": "N/A",
+    "accessori_impero_3pezzi": "N/A",
+    "orecchino_antenna": "N/A",
+    "buff_party_danno_critico": 0.0,
+    "buff_party_danno_abilita": 0.0,
+    "buff_party_attacco_fisico": 0.0,
+    "buff_party_attacco_magico": 0.0,
+    "strength_share": 50.0,
+    "bravery_share": 50.0,
+    "furniture_buff": "N/A",
+    "elixir_buff": "N/A",
+    "event_buff": "N/A",
+    "support_buff": "N/A",
+    "potion_buff": "N/A",
+    "mark": "N/A",
+    "adattamento_iper": 0.0,
+    "accessorio_viso_basso": "N/A",
+    "anello": "N/A",
 }
+
+
+def load_kor_config_from_file():
+    """
+    Carica kor_config.json (se esiste) e aggiorna KOR_CONFIG IN PLACE.
+    Da chiamare all'avvio dell'optimizer, cosi' la config scritta
+    dal calcolatore standalone / dalla finestra di config viene
+    ripresa subito senza dover editare common.py a mano.
+    """
+    config_file = BASE_DIR / "kor_config.json"
+    if not config_file.exists():
+        return
+    try:
+        with config_file.open("r", encoding="utf-8") as f:
+            data = json.load(f)
+        loaded = data.get("kor_config", data)
+        KOR_CONFIG.update(loaded)
+    except Exception as e:
+        print(f"ATTENZIONE: impossibile caricare kor_config.json: {e}")
+
+
+# Carica subito la config da file all'import del modulo, se presente.
+load_kor_config_from_file()
+
 
 # JavaScript per leggere TUTTE le statistiche in una volta
 _READ_ALL_STATS_JS = """
@@ -706,13 +773,13 @@ _READ_ALL_STATS_JS = """
         "matk_max": "accs_total_norm_matk_max_maxi",
         "patk_max": "accs_total_norm_patk_max_maxi",
     };
-    
+
     const result = {};
     for (const [key, id] of Object.entries(ids)) {
         const el = document.getElementById(id);
         result[key] = el ? el.textContent.trim() : null;
     }
-    
+
     return result;
 }
 """
@@ -727,17 +794,17 @@ def parse_kor_number(value):
     """Converte valori Ashal in float per KOR Calculator."""
     if value is None:
         return None
-    
+
     cleaned = str(value).strip()
     cleaned = cleaned.replace("%", "")
     cleaned = cleaned.replace(" ", "")
     cleaned = cleaned.replace("\xa0", "")
-    
+
     if "," in cleaned and "." not in cleaned:
         cleaned = cleaned.replace(",", ".")
     else:
         cleaned = cleaned.replace(",", "")
-    
+
     try:
         return float(cleaned)
     except Exception:
@@ -745,70 +812,56 @@ def parse_kor_number(value):
 
 
 def get_selected_class(page):
-    """
-    Legge da Ashal la classe attualmente selezionata.
-    
-    Returns:
-        str: Nome della classe (es. "Flame Lord")
-    """
-    # Legge il personaggio selezionato
+    """Legge da Ashal la classe attualmente selezionata."""
     char_locator = page.locator("input[name='accs_char']:checked")
     if char_locator.count() == 0:
         raise RuntimeError("Nessun personaggio selezionato in Ashal.")
-    
+
     char_value = char_locator.first.get_attribute("value")
     if not char_value:
         raise RuntimeError("Impossibile leggere il personaggio selezionato.")
-    
-    # Cerca il radio della classe selezionata
+
     class_locator = page.locator(f"input[name='accs_class_{char_value}']:checked")
     if class_locator.count() == 0:
         raise RuntimeError(f"Nessuna classe selezionata per '{char_value}'.")
-    
+
     class_value = class_locator.first.get_attribute("value")
     if not class_value:
         raise RuntimeError(f"Impossibile leggere la classe di '{char_value}'.")
-    
-    # Conversione value HTML -> nome
+
     class_name = class_value.replace("_", " ")
-    
-    # Gestione nomi speciali
+
     class_name_map = {
         "code ultimate": "Code: Ultimate",
         "code essencia": "Code: Esencia",
         "code sariel": "Code: Sariel",
         "code antithese": "Code: Antithese",
     }
-    
+
     return class_name_map.get(class_name, class_name.title())
 
 
 def build_kor_character_input(stats, class_name):
-    """Costruisce CharacterInput per KorCalculator."""
-    from elaborate import CharacterInput
-    
-    # Parse attack values
+    """Costruisce CharacterInput per KorCalculator, usando TUTTI i campi di KOR_CONFIG."""
+
+    # --- Dati Ashal (attack range) ---
     matk_min = parse_kor_number(stats.get("matk_min"))
     patk_min = parse_kor_number(stats.get("patk_min"))
     matk_max = parse_kor_number(stats.get("matk_max"))
     patk_max = parse_kor_number(stats.get("patk_max"))
-    
+
     min_attack = max(matk_min, patk_min) if (matk_min is not None and patk_min is not None) else None
     max_attack = max(matk_max, patk_max) if (matk_max is not None and patk_max is not None) else None
-    
-    def safe_parse(key, default=0):
+
+    def safe_parse(key, default=0.0):
         val = parse_kor_number(stats.get(key, "0"))
         return (val / 100.0) if val is not None else default
-    
+
+    config = KOR_CONFIG
+
     return CharacterInput(
+        # --- Da Ashal ---
         classe=class_name,
-        titolo_principale=KOR_CONFIG["titolo_principale"],
-        titolo_buff=KOR_CONFIG["titolo_buff"],
-        atma=KOR_CONFIG["atma"],
-        artefatto_slot1_colore=KOR_CONFIG["artefatto_slot1_colore"],
-        artefatto_slot1_pezzi=KOR_CONFIG["artefatto_slot1_pezzi"],
-        artefatto_slot2_colore=KOR_CONFIG["artefatto_slot2_colore"],
-        artefatto_slot2_pezzi=KOR_CONFIG["artefatto_slot2_pezzi"],
         attacco_magico=min_attack,
         attacco_magico_con_maximize=max_attack,
         probabilita_critico=safe_parse("crit_chance"),
@@ -826,16 +879,65 @@ def build_kor_character_input(stats, class_name):
         riduzione_ricarica_abilita_forza=safe_parse("strength_cdr"),
         riduzione_ricarica_abilita_coraggio=safe_parse("bravery_cdr"),
         aumento_danno_tutte_abilita=safe_parse("all_skill_dmg"),
+
+        # --- Dalla config KOR (ora COMPLETA, non piu' solo 7 campi) ---
+        reset_chance=config.get("reset_chance", 0.0) / 100,
+        titolo_principale=config.get("titolo_principale", "Dogma"),
+        titolo_buff=config.get("titolo_buff", "Concerto"),
+        atma=config.get("atma", "Atma of the Stream"),
+        atma_rarita=config.get("atma_rarita", "Unique"),
+        artefatto_slot1_colore=config.get("artefatto_slot1_colore", "Yellow"),
+        artefatto_slot1_pezzi=config.get("artefatto_slot1_pezzi", "5 Piece"),
+        artefatto_slot2_colore=config.get("artefatto_slot2_colore", "Yellow"),
+        artefatto_slot2_pezzi=config.get("artefatto_slot2_pezzi", "1 Piece or Not Equipped"),
+        campo_riferimento=config.get("campo_riferimento", "Default\n(2026-01-16)"),
+        pet_incoraggiamento=config.get("pet_incoraggiamento", "N/A"),
+        pet_upgrade_soglia=config.get("pet_upgrade_soglia", "Above"),
+        pet_bonus1_tipo=config.get("pet_bonus1_tipo", "N/A"),
+        pet_bonus1_valore=config.get("pet_bonus1_valore", 0.0),
+        pet_bonus2_tipo=config.get("pet_bonus2_tipo", "N/A"),
+        pet_bonus2_valore=config.get("pet_bonus2_valore", 0.0),
+        incisione_oro_attacco_magico=config.get("incisione_oro_attacco_magico", 0.0),
+        incisione_oro_danno_abilita=config.get("incisione_oro_danno_abilita", 0.0),
+        incisione_oro_danno_critico=config.get("incisione_oro_danno_critico", 0.0),
+        arma_tipo=config.get("arma_tipo", "N/A"),
+        arma_livello_potenziamento=config.get("arma_livello_potenziamento", 0),
+        top_livello_potenziamento=config.get("top_livello_potenziamento", 0),
+        bottom_livello_potenziamento=config.get("bottom_livello_potenziamento", 0),
+        scarpe_livello_potenziamento=config.get("scarpe_livello_potenziamento", 0),
+        guanti_livello_potenziamento=config.get("guanti_livello_potenziamento", 0),
+        set_effect=config.get("set_effect", "N/A"),
+        god_buff=config.get("god_buff", "N/A"),
+        accessorio_volto=config.get("accessorio_volto", "N/A"),
+        accessori_impero_3pezzi=config.get("accessori_impero_3pezzi", "N/A"),
+        orecchino_antenna=config.get("orecchino_antenna", "N/A"),
+        buff_party_danno_critico=config.get("buff_party_danno_critico", 0.0),
+        buff_party_danno_abilita=config.get("buff_party_danno_abilita", 0.0),
+        buff_party_attacco_fisico=config.get("buff_party_attacco_fisico", 0.0),
+        buff_party_attacco_magico=config.get("buff_party_attacco_magico", 0.0),
+        strength_share=config.get("strength_share", 50.0) / 100.0,
+        bravery_share=config.get("bravery_share", 50.0) / 100.0,
+        attacco_magico_arma=0.0,
+        adattamento_iper=config.get("adattamento_iper", 0.0) / 100,
+        danno_condizionale_hp_bonus=0.0,
+        furniture_buff=config.get("furniture_buff", "N/A"),
+        elixir_buff=config.get("elixir_buff", "N/A"),
+        event_buff=config.get("event_buff", "N/A"),
+        support_buff=config.get("support_buff", "N/A"),
+        potion_buff=config.get("potion_buff", "N/A"),
+        mark=config.get("mark", "N/A"),
+        accessorio_viso_basso=config.get("accessorio_viso_basso", "N/A"),
+        anello=config.get("anello", "N/A"),
     )
 
 
 def calculate_kor_power(stats, class_name):
     """Calcola Total Power KOR."""
-    from elaborate import KorCalculator
-    
+
     try:
         character = build_kor_character_input(stats, class_name)
-        return KorCalculator.calculate(character)
+        # FIX: KorCalculator.calculate e' un metodo d'istanza, non di classe.
+        return KorCalculator().calculate(character)
     except Exception as e:
         print(f"ERRORE calcolo KOR: {e}")
         return None

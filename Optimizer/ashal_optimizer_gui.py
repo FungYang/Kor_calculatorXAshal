@@ -11,6 +11,7 @@ from itertools import combinations
 # ================================================================
 
 from common import *
+from kor_config_window import KorConfigWindow
 
 
 class OptimizerGUI:
@@ -44,6 +45,9 @@ class OptimizerGUI:
         self.running = False
         self.browser_running = False
         self.browser = None
+
+        # Riferimento alla finestra di configurazione KOR (se aperta)
+        self._kor_config_window = None
 
         self.url_var = tk.StringVar()
 
@@ -101,6 +105,17 @@ class OptimizerGUI:
 
         self.optimize_button.pack(
             side="right"
+        )
+
+        self.config_kor_button = ttk.Button(
+            top,
+            text="⚙️ Configura KOR",
+            command=self.open_kor_config,
+        )
+
+        self.config_kor_button.pack(
+            side="right",
+            padx=(0, 8),
         )
 
         status = ttk.Frame(
@@ -332,6 +347,47 @@ class OptimizerGUI:
             padx=10,
             pady=(0, 10),
         )
+
+    # ================================================================
+    # KOR CONFIG WINDOW
+    # ================================================================
+
+    def open_kor_config(self):
+        """
+        Apre la finestra di configurazione KOR (Toplevel).
+
+        La finestra riceve direttamente il dict KOR_CONFIG importato da
+        common.py (tramite `from common import *`) e lo aggiorna IN PLACE
+        ad ogni modifica (clear + update, mai riassegnazione), cosi'
+        l'optimizer_worker vede subito i nuovi valori ad ogni chiamata
+        di calculate_kor_power(), senza bisogno di riavviare nulla.
+        """
+
+        if self._kor_config_window is not None:
+            try:
+                self._kor_config_window.lift()
+                self._kor_config_window.focus_force()
+                return
+            except tk.TclError:
+                self._kor_config_window = None
+
+        self._kor_config_window = KorConfigWindow(
+            self.root,
+            shared_config=KOR_CONFIG,
+            on_change=lambda: self.log_message("⚙️ Config KOR aggiornata."),
+        )
+
+        # Quando la finestra viene chiusa, dimentica il riferimento
+        # cosi' un click successivo ne apre una nuova invece di fallire.
+        self._kor_config_window.protocol(
+            "WM_DELETE_WINDOW",
+            self._on_kor_config_closed,
+        )
+
+    def _on_kor_config_closed(self):
+        if self._kor_config_window is not None:
+            self._kor_config_window.destroy()
+        self._kor_config_window = None
 
     # ================================================================
     # LOG
