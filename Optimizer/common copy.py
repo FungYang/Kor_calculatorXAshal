@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-
+from pathlib import Path
+import sys
 import json
 import re
 import time
@@ -19,7 +20,13 @@ except ImportError:
 # PATH
 # ================================================================
 
-BASE_DIR = Path(__file__).resolve().parent
+
+
+if getattr(sys, "frozen", False):
+    BASE_DIR = Path(sys.executable).resolve().parent
+else:
+    BASE_DIR = Path(__file__).resolve().parent
+
 JSON_FILE = BASE_DIR / "ashal_accessory_filtered.json"
 OUTPUT_FILE = BASE_DIR / "ashal_tk_optimizer_new_results.json"
 
